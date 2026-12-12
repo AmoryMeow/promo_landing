@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
