@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "render": "blender -b -P blender/kessel.py --"
+    "render": "blender -b -P blender/kessel.py --",
+    "crop": "node blender/crop.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -21,6 +22,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
