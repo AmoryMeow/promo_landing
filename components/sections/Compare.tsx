@@ -15,7 +15,7 @@ export function Compare() {
 
       <ul className="-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden">
         {models.map((model) => (
-          <li key={model.id} className="w-[85%] shrink-0 snap-start rounded-3xl bg-neutral-50 p-6">
+          <li key={model.id} className="relative w-[85%] shrink-0 snap-start rounded-3xl bg-neutral-50 p-6">
             <ModelHeading model={model} />
             <dl className="mt-6">
               {compareRows.map((row) => (
