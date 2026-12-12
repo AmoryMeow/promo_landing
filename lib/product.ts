@@ -85,3 +85,18 @@ export const compareRows: readonly CompareRow[] = [
   { label: "Pressure gauge", values: { mini: false, one: false, pro: true } },
   { label: "Portafilter", values: { mini: "54 mm", one: "58 mm", pro: "58 mm" } },
 ];
+
+type Feature = {
+  title: string;
+  text: string;
+};
+
+export const features = [
+  {
+    title: "Copper boiler.",
+    text: "Heats twice as fast as steel and holds temperature shot after shot.",
+  },
+  { title: "Vibration pump.", text: "A steady 9 bar, whisper-quiet." },
+  { title: "58 mm group head.", text: "The same size the cafés use." },
+  { title: "Glass reservoir.", text: "See when to refill. Lift off to clean." },
+] as const satisfies readonly Feature[];

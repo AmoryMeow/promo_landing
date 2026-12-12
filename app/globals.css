@@ -40,3 +40,60 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+.callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .exploded {
+      view-timeline-name: --exploded;
+    }
+
+    .callouts {
+      display: grid;
+    }
+
+    .callout {
+      grid-area: 1 / 1;
+      opacity: 0;
+      animation: callout linear both;
+      animation-timeline: --exploded;
+    }
+
+    .callout:last-child {
+      animation-name: callout-stay;
+    }
+  }
+}
+
+@keyframes callout {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes callout-stay {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  20%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
