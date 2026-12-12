@@ -44,7 +44,7 @@ def project_path(value):
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(prog="kessel.py")
-    parser.add_argument("--mode", choices=("still", "exploded"), default="still")
+    parser.add_argument("--mode", choices=("still", "exploded", "turntable"), default="still")
     parser.add_argument("--color", choices=PALETTE, default="graphite")
     parser.add_argument("--out", help="image file, or a folder for frame sequences")
     parser.add_argument("--frames", type=int, default=72)
@@ -408,10 +408,10 @@ def main():
     args = parse_args()
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
-    _, parts = build_model(make_materials(PALETTE[args.color]))
+    root, parts = build_model(make_materials(PALETTE[args.color]))
     rest = {name: obj.location.copy() for name, obj in parts.items()}
     explode(parts, rest, 0.0)
-    build_stage("hero" if args.mode == "still" else "wide")
+    build_stage("wide" if args.mode == "exploded" else "hero")
     configure_render(args)
 
     if args.save:
@@ -421,6 +421,11 @@ def main():
 
     if args.mode == "still":
         render_frame(project_path(args.out or "blender/out/still.png"))
+    elif args.mode == "turntable":
+        out_dir = project_path(args.out or "blender/out/turntable")
+        for i in range(args.frames):
+            root.rotation_euler.z = math.tau * i / args.frames
+            render_frame(out_dir / f"{i:03d}.png")
     elif args.t is not None:
         explode(parts, rest, args.t)
         render_frame(project_path(args.out or "blender/out/exploded.png"))
