@@ -1,5 +1,5 @@
 import Image from "next/image";
-import heroImage from "@/assets/kessel-hero.png";
+import heroImage from "@/assets/colors/graphite.png";
 
 export function Hero() {
   return (
