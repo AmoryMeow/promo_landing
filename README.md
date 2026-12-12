@@ -27,7 +27,7 @@ The product model is built from code by a Blender Python script. Requires Blende
 npm run render -- --color graphite
 ```
 
-Options: `--color graphite|chalk|sage|terracotta`, `--res 1080`, `--samples 128`, `--device cpu|gpu`, `--out blender/out/still.png`, `--save blender/out/kessel.blend`.
+Options: `--color graphite|chalk|sage|terracotta`, `--res 1080`, `--samples 128`, `--device gpu|cpu`, `--out blender/out/still.png`, `--save blender/out/kessel.blend`.
 
 ## Assets and licenses
 

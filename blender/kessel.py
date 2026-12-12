@@ -29,7 +29,7 @@ def parse_args():
     parser.add_argument("--out", default="blender/out/still.png")
     parser.add_argument("--res", type=int, default=1080)
     parser.add_argument("--samples", type=int, default=128)
-    parser.add_argument("--device", choices=("gpu", "cpu"), default="cpu")
+    parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
     parser.add_argument("--save", help="also save the scene as a .blend file")
     return parser.parse_args(argv)
 
