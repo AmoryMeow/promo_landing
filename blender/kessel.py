@@ -257,10 +257,11 @@ def look_at(obj, target):
     constraint.up_axis = "UP_Y"
 
 
-def area_light(name, location, size, power, target):
+def area_light(name, location, size, power, target, shadow=True):
     data = bpy.data.lights.new(name, "AREA")
     data.size = size
     data.energy = power
+    data.use_shadow = shadow
     obj = bpy.data.objects.new(name, data)
     obj.location = location
     bpy.context.scene.collection.objects.link(obj)
@@ -288,9 +289,10 @@ def build_stage():
     look_at(camera, target)
     scene.camera = camera
 
-    area_light("Key", (-0.6, -0.55, 0.8), 0.6, 60, target)
-    area_light("Rim", (0.5, 0.6, 0.55), 0.3, 50, target)
-    area_light("Fill", (0.75, -0.6, 0.25), 1.0, 20, target)
+    area_light("Key", (-0.6, -0.55, 0.8), 0.6, 60, target, shadow=False)
+    area_light("Top", (0.0, 0.0, 1.2), 1.2, 40, target)
+    area_light("Rim", (0.5, 0.6, 0.55), 0.3, 50, target, shadow=False)
+    area_light("Fill", (0.75, -0.6, 0.25), 1.0, 20, target, shadow=False)
 
     world = bpy.data.worlds.new("Studio")
     scene.world = world
