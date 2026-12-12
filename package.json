@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "render": "blender -b -P blender/kessel.py --"
   },
   "dependencies": {
     "next": "16.5.1",
