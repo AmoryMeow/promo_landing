@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "render": "blender -b -P blender/kessel.py --",
-    "crop": "node blender/crop.mjs"
+    "crop": "node blender/crop.mjs",
+    "render:frames": "npm run render -- --mode exploded --device cpu --frames 72 --res 800 --samples 48 --out blender/out/exploded && npm run render -- --mode turntable --device cpu --frames 72 --res 800 --samples 48 --out blender/out/turntable && npm run crop -- blender/out/exploded/*.png public/frames/exploded --webp && npm run crop -- blender/out/turntable/*.png public/frames/turntable --webp"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

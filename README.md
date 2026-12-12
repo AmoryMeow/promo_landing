@@ -27,7 +27,15 @@ The product model is built from code by a Blender Python script. Requires Blende
 npm run render -- --color graphite
 ```
 
-Options: `--color graphite|chalk|sage|terracotta`, `--res 1080`, `--samples 128`, `--device gpu|cpu`, `--out blender/out/still.png`, `--save blender/out/kessel.blend`.
+Final scroll frames (exploded view and turntable, about an hour on CPU):
+
+```bash
+nice -n 10 npm run render:frames
+```
+
+After it finishes, update `width` and `height` in `lib/sequences.ts` to the size printed by the crop step.
+
+Options: `--mode still|exploded|turntable`, `--frames 72`, `--t 0..1`, `--color graphite|chalk|sage|terracotta`, `--res 1080`, `--samples 128`, `--device gpu|cpu`, `--out blender/out/still.png`, `--save blender/out/kessel.blend`.
 
 ## Assets and licenses
 
