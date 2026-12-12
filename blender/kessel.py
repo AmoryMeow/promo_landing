@@ -5,6 +5,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+from mathutils import Vector
 
 PALETTE = {
     "graphite": "#2B2D30",
@@ -14,6 +15,24 @@ PALETTE = {
 }
 
 TOWER_Y = 0.03
+
+CAMERAS = {
+    "hero": {"distance": 1.05, "azimuth": -30, "elevation": 12, "target_z": 0.16},
+    "wide": {"distance": 1.45, "azimuth": -30, "elevation": 14, "target_z": 0.23},
+}
+
+EXPLODE = {
+    "shell_left": ((-0.13, 0.0, 0.0), 0.0, 0.6),
+    "shell_right": ((0.13, 0.0, 0.0), 0.0, 0.6),
+    "ring": ((0.0, 0.0, 0.055), 0.15, 0.75),
+    "tank": ((0.0, 0.0, 0.11), 0.2, 0.8),
+    "water": ((0.0, 0.0, 0.11), 0.2, 0.8),
+    "lid": ((0.0, 0.0, 0.17), 0.25, 0.85),
+    "group_arm": ((0.0, -0.09, 0.0), 0.3, 0.9),
+    "group_head": ((0.0, -0.09, 0.0), 0.3, 0.9),
+    "basket": ((0.0, -0.09, -0.05), 0.35, 0.95),
+    "handle": ((0.0, -0.09, -0.05), 0.35, 0.95),
+}
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -25,8 +44,11 @@ def project_path(value):
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(prog="kessel.py")
+    parser.add_argument("--mode", choices=("still", "exploded"), default="still")
     parser.add_argument("--color", choices=PALETTE, default="graphite")
-    parser.add_argument("--out", default="blender/out/still.png")
+    parser.add_argument("--out", help="image file, or a folder for frame sequences")
+    parser.add_argument("--frames", type=int, default=72)
+    parser.add_argument("--t", type=float, help="render one exploded frame at this progress, 0..1")
     parser.add_argument("--res", type=int, default=1080)
     parser.add_argument("--samples", type=int, default=128)
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
@@ -200,14 +222,25 @@ def build_model(materials):
             parent=root,
         ),
         "boiler": place(lathe("Boiler", capsule_profile(0.042, 0.075, 0.215), m["copper"]), tower, parent=root),
-        "shell_front": place(
-            lathe("ShellFront", tube_profile(0.072, 0.078, 0.022, 0.25, 0.003), m["paint"], closed=True, angle=math.pi, start=math.pi),
+        "shell": place(
+            lathe("Shell", tube_profile(0.072, 0.078, 0.022, 0.25, 0.003), m["paint"], closed=True),
             tower,
             parent=root,
         ),
-        "shell_back": place(
-            lathe("ShellBack", tube_profile(0.072, 0.078, 0.022, 0.25, 0.003), m["paint"], closed=True, angle=math.pi),
+        "shell_left": place(
+            lathe("ShellLeft", tube_profile(0.072, 0.078, 0.022, 0.25, 0.003), m["paint"], closed=True, angle=math.pi, start=math.pi / 2),
             tower,
+            parent=root,
+        ),
+        "shell_right": place(
+            lathe("ShellRight", tube_profile(0.072, 0.078, 0.022, 0.25, 0.003), m["paint"], closed=True, angle=math.pi, start=-math.pi / 2),
+            tower,
+            parent=root,
+        ),
+        "pipe": place(
+            lathe("Pipe", solid_profile(0.006, 0.0, 0.03, 0.0, 0.0), m["copper"]),
+            (0.0, TOWER_Y - 0.04, 0.168),
+            (90, 0, 0),
             parent=root,
         ),
         "ring": place(
@@ -245,9 +278,23 @@ def build_model(materials):
         lathe("Dial", solid_profile(0.012, 0.0, 0.01, 0.0, 0.003), m["copper"]),
         (0.0, -0.077, 0.215),
         (90, 0, 0),
-        parent=parts["shell_front"],
+        parent=parts["shell_right"],
     )
     return root, parts
+
+
+def ease(t, start, end):
+    u = min(max((t - start) / (end - start), 0.0), 1.0)
+    return u * u * (3 - 2 * u)
+
+
+def explode(parts, rest, t):
+    for name, (offset, start, end) in EXPLODE.items():
+        parts[name].location = rest[name] + Vector(offset) * ease(t, start, end)
+    split = t > 0
+    parts["shell"].hide_render = split
+    parts["shell_left"].hide_render = not split
+    parts["shell_right"].hide_render = not split
 
 
 def look_at(obj, target):
@@ -269,21 +316,23 @@ def area_light(name, location, size, power, target, shadow=True):
     return obj
 
 
-def build_stage():
+def build_stage(camera_name):
     scene = bpy.context.scene
+    preset = CAMERAS[camera_name]
 
     target = bpy.data.objects.new("Target", None)
-    target.location = (0.0, 0.0, 0.16)
+    target.location = (0.0, 0.0, preset["target_z"])
     scene.collection.objects.link(target)
 
     camera_data = bpy.data.cameras.new("Camera")
     camera_data.lens = 70
     camera = bpy.data.objects.new("Camera", camera_data)
-    distance, azimuth, elevation = 1.05, math.radians(-30), math.radians(12)
+    distance = preset["distance"]
+    azimuth, elevation = math.radians(preset["azimuth"]), math.radians(preset["elevation"])
     camera.location = (
         distance * math.cos(elevation) * math.sin(azimuth),
         -distance * math.cos(elevation) * math.cos(azimuth),
-        0.16 + distance * math.sin(elevation),
+        preset["target_z"] + distance * math.sin(elevation),
     )
     scene.collection.objects.link(camera)
     look_at(camera, target)
@@ -345,14 +394,24 @@ def configure_render(args):
             pass
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
+    scene.render.use_persistent_data = True
+
+
+def render_frame(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.scene.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+    print(f"Saved {path}")
 
 
 def main():
     args = parse_args()
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
-    build_model(make_materials(PALETTE[args.color]))
-    build_stage()
+    _, parts = build_model(make_materials(PALETTE[args.color]))
+    rest = {name: obj.location.copy() for name, obj in parts.items()}
+    explode(parts, rest, 0.0)
+    build_stage("hero" if args.mode == "still" else "wide")
     configure_render(args)
 
     if args.save:
@@ -360,11 +419,16 @@ def main():
         blend.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(blend))
 
-    out = project_path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    bpy.context.scene.render.filepath = str(out)
-    bpy.ops.render.render(write_still=True)
-    print(f"Saved {out}")
+    if args.mode == "still":
+        render_frame(project_path(args.out or "blender/out/still.png"))
+    elif args.t is not None:
+        explode(parts, rest, args.t)
+        render_frame(project_path(args.out or "blender/out/exploded.png"))
+    else:
+        out_dir = project_path(args.out or "blender/out/exploded")
+        for i in range(args.frames):
+            explode(parts, rest, i / (args.frames - 1))
+            render_frame(out_dir / f"{i:03d}.png")
 
 
 main()
