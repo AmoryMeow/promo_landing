@@ -43,7 +43,6 @@ export const models = [
 
 export type ModelId = (typeof models)[number]["id"];
 
-/** The model shown in the hero and the Buy section. */
 export const featuredModelId: ModelId = "one";
 
 type Spec = {
@@ -61,7 +60,6 @@ export const specs = [
   { value: 1.2, decimals: 1, unit: "L", label: "of water" },
 ] as const satisfies readonly Spec[];
 
-/** A comparison cell: text, or true / false rendered as ✓ / —. */
 export type CompareValue = string | boolean;
 
 type CompareRow = {
@@ -69,7 +67,6 @@ type CompareRow = {
   values: Record<ModelId, CompareValue>;
 };
 
-// Price is not a row here: it comes from models[].priceCents.
 export const compareRows: readonly CompareRow[] = [
   {
     label: "Boiler",
