@@ -9,10 +9,10 @@ const flags = process.argv.slice(2).filter((arg) => arg.startsWith("--"));
 const args = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 const outDir = args.pop();
 const sources = args;
-const format = flags.includes("--webp") ? "webp" : "png";
+const format = flags.includes("--avif") ? "avif" : flags.includes("--webp") ? "webp" : "png";
 
 if (!outDir || sources.length === 0) {
-  console.error("Usage: npm run crop -- <render-raw.png...> <out-dir> [--webp]");
+  console.error("Usage: npm run crop -- <render-raw.png...> <out-dir> [--webp|--avif]");
   process.exit(1);
 }
 
@@ -59,6 +59,11 @@ for (const [i, { data, info }] of images.entries()) {
   const name = path.basename(sources[i], ".png").replace(/-raw$/, "");
   const dst = path.join(outDir, `${name}.${format}`);
   const image = sharp(out, { raw: { width: cw, height: ch, channels: 4 } });
-  await (format === "webp" ? image.webp({ quality: 80, alphaQuality: 90 }) : image.png({ compressionLevel: 9 })).toFile(dst);
+  const encoders = {
+    avif: () => image.avif({ quality: 60, effort: 4 }),
+    webp: () => image.webp({ quality: 80, alphaQuality: 90 }),
+    png: () => image.png({ compressionLevel: 9 }),
+  };
+  await encoders[format]().toFile(dst);
   console.log(`${dst} ${cw}x${ch}`);
 }
