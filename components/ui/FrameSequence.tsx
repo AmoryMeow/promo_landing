@@ -14,7 +14,12 @@ type FrameSequenceProps = {
 };
 
 function frameUrl(sequence: FrameSequenceData, index: number) {
-  return `${sequence.path}/${String(index).padStart(3, "0")}.webp`;
+  return `${sequence.path}/${String(index).padStart(3, "0")}.${sequence.extension}`;
+}
+
+function pageLoaded() {
+  if (document.readyState === "complete") return Promise.resolve();
+  return new Promise<void>((resolve) => window.addEventListener("load", () => resolve(), { once: true }));
 }
 
 export function FrameSequence({ sequence, label }: FrameSequenceProps) {
@@ -27,14 +32,20 @@ export function FrameSequence({ sequence, label }: FrameSequenceProps) {
     if (!canvas || !section || !context) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const state = { frame: reduceMotion ? sequence.count - 1 : 0 };
+    const step = window.matchMedia("(max-width: 767px)").matches ? 2 : 1;
+    const lastFrame = sequence.count - 1;
+    const state = { frame: reduceMotion ? lastFrame : 0 };
     const frames: HTMLImageElement[] = [];
+    const ready: boolean[] = [];
+    let cancelled = false;
+
+    const currentIndex = () => Math.floor(Math.round(state.frame) / step) * step;
 
     const draw = () => {
-      let index = Math.round(state.frame);
-      while (index > 0 && !frames[index]?.complete) index--;
+      let index = currentIndex();
+      while (index > 0 && !ready[index]) index -= step;
       const image = frames[index];
-      if (!image?.complete || image.naturalWidth === 0) return;
+      if (!ready[index] || !image) return;
 
       const { width, height } = canvas;
       const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
@@ -44,15 +55,25 @@ export function FrameSequence({ sequence, label }: FrameSequenceProps) {
       context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
     };
 
-    const load = () => {
-      for (let i = 0; i < sequence.count; i++) {
-        const image = new Image();
-        image.onload = () => {
-          if (i === Math.round(state.frame) || i === 0) draw();
-        };
-        image.src = frameUrl(sequence, i);
-        frames[i] = image;
-      }
+    const loadFrame = (index: number) => {
+      const image = new Image();
+      image.src = frameUrl(sequence, index);
+      frames[index] = image;
+      image
+        .decode()
+        .then(() => {
+          if (cancelled) return;
+          ready[index] = true;
+          if (index === 0 || index === currentIndex()) draw();
+        })
+        .catch(() => {});
+    };
+
+    const loadAll = () => {
+      loadFrame(0);
+      pageLoaded().then(() => {
+        for (let index = step; index <= lastFrame && !cancelled; index += step) loadFrame(index);
+      });
     };
 
     const resize = () => {
@@ -70,19 +91,22 @@ export function FrameSequence({ sequence, label }: FrameSequenceProps) {
       trigger: section,
       start: "top bottom+=100%",
       once: true,
-      onEnter: load,
+      onEnter: loadAll,
     });
 
     if (!reduceMotion) {
       gsap.to(state, {
-        frame: sequence.count - 1,
+        frame: lastFrame,
         ease: "none",
         onUpdate: draw,
         scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 0.5 },
       });
     }
 
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   });
 
   return <canvas ref={canvasRef} role="img" aria-label={label} className="size-full" />;
