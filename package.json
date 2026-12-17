@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "render": "blender -b -P blender/kessel.py --",
+    "render": "blender -b -P blender/lamp.py --",
     "crop": "node blender/crop.mjs",
-    "render:frames": "npm run render -- --mode exploded --device cpu --frames 72 --res 800 --samples 48 --out blender/out/exploded && npm run render -- --mode turntable --device cpu --frames 72 --res 800 --samples 48 --out blender/out/turntable && npm run crop -- blender/out/exploded/*.png public/frames/exploded --avif && npm run crop -- blender/out/turntable/*.png public/frames/turntable --avif"
+    "render:frames": "npm run render -- --mode exploded --device cpu --frames 72 --res 800 --samples 48 --out blender/out/exploded && npm run render -- --mode modes --device cpu --frames 72 --res 800 --samples 48 --out blender/out/modes && npm run crop -- blender/out/exploded/*.png public/frames/exploded --avif && npm run crop -- blender/out/modes/*.png public/frames/modes --avif --opaque"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
