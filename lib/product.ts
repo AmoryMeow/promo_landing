@@ -22,28 +22,28 @@ type Model = {
 
 export const models = [
   {
-    id: "mini",
-    name: "Kessel Mini",
-    tagline: "Everything you need. Nothing you don't.",
-    priceCents: 34900,
+    id: "go",
+    name: "Lumen Go",
+    tagline: "Warm light, wherever you are.",
+    priceCents: 12900,
   },
   {
-    id: "one",
-    name: "Kessel One",
-    tagline: "The copper heart, perfected.",
-    priceCents: 54900,
+    id: "lumen",
+    name: "Lumen",
+    tagline: "Every light you need, in one lamp.",
+    priceCents: 19900,
   },
   {
     id: "pro",
-    name: "Kessel Pro",
-    tagline: "Two boilers. Total control.",
-    priceCents: 89900,
+    name: "Lumen Pro",
+    tagline: "Brighter, longer, and it charges your phone.",
+    priceCents: 29900,
   },
 ] as const satisfies readonly Model[];
 
 export type ModelId = (typeof models)[number]["id"];
 
-export const featuredModelId: ModelId = "one";
+export const featuredModelId: ModelId = "lumen";
 
 type Spec = {
   value: number;
@@ -54,10 +54,10 @@ type Spec = {
 };
 
 export const specs = [
-  { value: 25, decimals: 0, unit: "s", label: "to first shot" },
-  { value: 9, decimals: 0, unit: "bar", label: "of pressure" },
-  { value: 58, decimals: 0, unit: "mm", label: "pro portafilter" },
-  { value: 1.2, decimals: 1, unit: "L", label: "of water" },
+  { value: 40, decimals: 0, unit: "h", label: "on a single charge" },
+  { value: 800, decimals: 0, unit: "lm", label: "of soft, even light" },
+  { value: 16, decimals: 0, unit: "", label: "scenes it remembers" },
+  { value: 95, decimals: 0, unit: "CRI", label: "true-to-life color" },
 ] as const satisfies readonly Spec[];
 
 export type CompareValue = string | boolean;
@@ -68,22 +68,19 @@ type CompareRow = {
 };
 
 export const compareRows: readonly CompareRow[] = [
+  { label: "Brightness", values: { go: "450 lm", lumen: "800 lm", pro: "1200 lm" } },
   {
-    label: "Boiler",
-    values: { mini: "Stainless steel", one: "Copper", pro: "Dual copper" },
+    label: "Color temperature",
+    values: { go: "2700 K warm", lumen: "1800–6500 K", pro: "1800–6500 K" },
   },
-  { label: "Heat-up time", values: { mini: "45 s", one: "25 s", pro: "25 s" } },
+  { label: "Battery", values: { go: "20 h", lumen: "40 h", pro: "60 h" } },
   {
-    label: "Temperature control",
-    values: { mini: "Fixed", one: "PID ±1 °C", pro: "PID ±0.5 °C with display" },
+    label: "Light modes",
+    values: { go: "Night, Relax", lumen: "All four", pro: "All four + custom" },
   },
-  {
-    label: "Steam wand",
-    values: { mini: false, one: true, pro: "Independent" },
-  },
-  { label: "Water tank", values: { mini: "0.9 L", one: "1.2 L", pro: "1.8 L" } },
-  { label: "Pressure gauge", values: { mini: false, one: false, pro: true } },
-  { label: "Portafilter", values: { mini: "54 mm", one: "58 mm", pro: "58 mm" } },
+  { label: "Saved scenes", values: { go: false, lumen: "16", pro: "32" } },
+  { label: "Schedules and wake-up light", values: { go: false, lumen: true, pro: true } },
+  { label: "Wireless phone charging", values: { go: false, lumen: false, pro: true } },
 ];
 
 type Feature = {
@@ -93,10 +90,26 @@ type Feature = {
 
 export const features = [
   {
-    title: "Copper boiler.",
-    text: "Heats twice as fast as steel and holds temperature shot after shot.",
+    title: "60 LEDs, two whites.",
+    text: "Warm and cool chips blend into any shade from candlelight to daylight.",
   },
-  { title: "Vibration pump.", text: "A steady 9 bar, whisper-quiet." },
-  { title: "58 mm group head.", text: "The same size the cafés use." },
-  { title: "Glass reservoir.", text: "See when to refill. Lift off to clean." },
+  { title: "Opal diffuser.", text: "No hot spots, no glare. Just a soft, even glow." },
+  { title: "Brass touch ring.", text: "Slide to dim. Tap to switch modes." },
+  { title: "40-hour battery.", text: "Charge it once and carry it room to room all week." },
 ] as const satisfies readonly Feature[];
+
+type Mode = {
+  id: string;
+  name: string;
+  kelvin: number;
+  text: string;
+};
+
+export const modes = [
+  { id: "night", name: "Night", kelvin: 1800, text: "A faint amber glow that won't wake anyone." },
+  { id: "relax", name: "Relax", kelvin: 2700, text: "Warm light for the end of the day." },
+  { id: "read", name: "Read", kelvin: 4000, text: "Neutral white that's easy on the eyes." },
+  { id: "focus", name: "Focus", kelvin: 6500, text: "Crisp, bright light for deep work." },
+] as const satisfies readonly Mode[];
+
+export type ModeId = (typeof modes)[number]["id"];
