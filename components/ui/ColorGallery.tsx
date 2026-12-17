@@ -23,7 +23,7 @@ export function ColorGallery() {
             <Image
               key={color.id}
               src={images[color.id]}
-              alt={isSelected ? `Kessel One in ${color.name}` : ""}
+              alt={isSelected ? `Lumen table lamp in ${color.name}` : ""}
               fill
               sizes="(min-width: 640px) 384px, 90vw"
               className={`object-contain transition-opacity duration-500 ${isSelected ? "opacity-100" : "opacity-0"}`}

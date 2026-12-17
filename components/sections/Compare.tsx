@@ -10,7 +10,7 @@ export function Compare() {
         id="compare-title"
         className="text-center text-3xl font-semibold tracking-tight text-balance md:text-4xl"
       >
-        Which Kessel is right for you?
+        Which Lumen is right for you?
       </h2>
 
       <ul className="-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden">
@@ -35,7 +35,7 @@ export function Compare() {
       </ul>
 
       <table className="mx-auto mt-16 hidden w-full max-w-5xl border-collapse text-left md:table">
-        <caption className="sr-only">Comparison of Kessel models</caption>
+        <caption className="sr-only">Comparison of Lumen models</caption>
 
         <thead>
           <tr>

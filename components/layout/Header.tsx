@@ -6,7 +6,7 @@ export function Header() {
         className="mx-auto flex h-12 max-w-5xl items-center justify-between px-6"
       >
         <a href="#hero" className="text-lg font-semibold tracking-tight">
-          kessel
+          lumen
         </a>
         <a
           href="#buy"

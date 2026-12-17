@@ -11,13 +11,13 @@ export function Exploded() {
     >
       <div className="sticky top-0 flex h-svh flex-col items-center px-6 pt-20 pb-10">
         <h2 id="exploded-title" className="text-3xl font-semibold tracking-tight md:text-4xl">
-          Inside Kessel
+          Inside Lumen
         </h2>
 
         <div className="relative my-6 w-full max-w-3xl flex-1">
           <FrameSequence
             sequence={explodedSequence}
-            label="Kessel taking itself apart: the shell opens to reveal the copper boiler, pump and group head."
+            label="Lumen taking itself apart: the shade lifts off the LED board and diffuser, and the base opens to show the battery and circuit board."
           />
         </div>
 

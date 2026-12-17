@@ -1,6 +1,6 @@
-# Kessel — promo landing
+# Lumen — promo landing
 
-Scroll-driven product promo page for **Kessel**, a fictional compact espresso machine.
+Scroll-driven product promo page for **Lumen**, a fictional smart table lamp.
 Portfolio project: the product, name, logo, copy and prices are made up.
 
 ## Stack
@@ -41,6 +41,6 @@ Options: `--mode still|exploded|modes`, `--frames 72`, `--t 0..1`, `--color grap
 
 | Asset | Source | License |
 |---|---|---|
-| Kessel 3D model and renders | Generated procedurally by a Blender Python script in this repo (`blender/`) | Own work |
+| Lumen 3D model and renders | Generated procedurally by a Blender Python script in this repo (`blender/`) | Own work |
 | Studio HDRI (`studio.exr`, used for reflections) | Bundled with Blender, by Greg Zaal / Poly Haven | CC0 |
 | Geist font | Vercel, via `next/font` | SIL Open Font License 1.1 |

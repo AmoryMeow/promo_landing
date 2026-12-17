@@ -11,9 +11,9 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Kessel — Small machine. Serious espresso.",
+  title: "Lumen — Light that knows the hour.",
   description:
-    "Kessel is a compact espresso machine with a copper heart. A fictional product built as a portfolio project.",
+    "Lumen is a smart table lamp with light modes, saved scenes and a phone app. A fictional product built as a portfolio project.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
