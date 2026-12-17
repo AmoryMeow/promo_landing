@@ -10,9 +10,10 @@ const args = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 const outDir = args.pop();
 const sources = args;
 const format = flags.includes("--avif") ? "avif" : flags.includes("--webp") ? "webp" : "png";
+const opaque = flags.includes("--opaque");
 
 if (!outDir || sources.length === 0) {
-  console.error("Usage: npm run crop -- <render-raw.png...> <out-dir> [--webp|--avif]");
+  console.error("Usage: npm run crop -- <render-raw.png...> <out-dir> [--webp|--avif] [--opaque]");
   process.exit(1);
 }
 
@@ -21,12 +22,13 @@ const images = await Promise.all(
 );
 
 const { width: w, height: h } = images[0].info;
+const coverage = (data, i) => (opaque ? Math.max(data[i], data[i + 1], data[i + 2]) : data[i + 3]);
 let x0 = w, y0 = h, x1 = 0, y1 = 0;
 for (const { data, info } of images) {
   if (info.width !== w || info.height !== h) throw new Error("All renders must have the same size");
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      if (data[(y * w + x) * info.channels + 3] > THRESHOLD) {
+      if (coverage(data, (y * w + x) * info.channels) > THRESHOLD) {
         x0 = Math.min(x0, x);
         x1 = Math.max(x1, x);
         y0 = Math.min(y0, y);
