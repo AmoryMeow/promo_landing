@@ -1,3 +1,4 @@
+import { AppSync } from "@/components/sections/AppSync";
 import { Buy } from "@/components/sections/Buy";
 import { Colors } from "@/components/sections/Colors";
 import { Compare } from "@/components/sections/Compare";
@@ -12,6 +13,7 @@ export default function Home() {
       <Hero />
       <Exploded />
       <Modes />
+      <AppSync />
       <Specs />
       <Colors />
       <Compare />
