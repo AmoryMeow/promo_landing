@@ -4,6 +4,10 @@ import { modesSequence } from "@/lib/sequences";
 
 const coolest = Math.max(...modes.map((mode) => mode.kelvin));
 const warmest = Math.min(...modes.map((mode) => mode.kelvin));
+const scalePosition = (kelvin: number) => ((kelvin - warmest) / (coolest - warmest)) * 100;
+const scaleGradient = `linear-gradient(to right, ${modes
+  .map((mode) => `${mode.hex} ${scalePosition(mode.kelvin)}%`)
+  .join(", ")})`;
 
 function scrollRange(index: number) {
   const center = ((index + 1) / modes.length) * 100;
@@ -39,14 +43,15 @@ export function Modes() {
 
         <div
           aria-hidden="true"
-          className="relative mb-6 h-1 w-full max-w-xs rounded-full bg-linear-to-r from-[#ff8a2a] via-[#fff1dc] to-[#d6e4ff]"
+          className="relative mb-6 h-1 w-full max-w-xs rounded-full"
+          style={{ backgroundImage: scaleGradient }}
         >
           {modes.map((mode, index) => (
             <span
               key={mode.id}
               className="mode-tick absolute top-1/2 size-3 -translate-1/2 rounded-full border-2 border-black bg-white"
               style={{
-                left: `${((mode.kelvin - warmest) / (coolest - warmest)) * 100}%`,
+                left: `${scalePosition(mode.kelvin)}%`,
                 ...scrollRange(index),
               }}
             />

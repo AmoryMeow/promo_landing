@@ -102,14 +102,39 @@ type Mode = {
   id: string;
   name: string;
   kelvin: number;
+  hex: `#${string}`;
   text: string;
 };
 
 export const modes = [
-  { id: "night", name: "Night", kelvin: 1800, text: "A faint amber glow that won't wake anyone." },
-  { id: "relax", name: "Relax", kelvin: 2700, text: "Warm light for the end of the day." },
-  { id: "read", name: "Read", kelvin: 4000, text: "Neutral white that's easy on the eyes." },
-  { id: "focus", name: "Focus", kelvin: 6500, text: "Crisp, bright light for deep work." },
+  {
+    id: "night",
+    name: "Night",
+    kelvin: 1800,
+    hex: "#FF8A2A",
+    text: "A faint amber glow that won't wake anyone.",
+  },
+  {
+    id: "relax",
+    name: "Relax",
+    kelvin: 2700,
+    hex: "#FFB766",
+    text: "Warm light for the end of the day.",
+  },
+  {
+    id: "read",
+    name: "Read",
+    kelvin: 4000,
+    hex: "#FFE9CC",
+    text: "Neutral white that's easy on the eyes.",
+  },
+  {
+    id: "focus",
+    name: "Focus",
+    kelvin: 6500,
+    hex: "#D6E4FF",
+    text: "Crisp, bright light for deep work.",
+  },
 ] as const satisfies readonly Mode[];
 
 export type ModeId = (typeof modes)[number]["id"];
