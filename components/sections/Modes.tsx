@@ -1,0 +1,68 @@
+import { FrameSequence } from "@/components/ui/FrameSequence";
+import { modes } from "@/lib/product";
+import { modesSequence } from "@/lib/sequences";
+
+const coolest = Math.max(...modes.map((mode) => mode.kelvin));
+const warmest = Math.min(...modes.map((mode) => mode.kelvin));
+
+function scrollRange(index: number) {
+  const center = ((index + 1) / modes.length) * 100;
+  const isLast = index === modes.length - 1;
+  return {
+    animationRangeStart: `contain ${center - (isLast ? 12 : 10)}%`,
+    animationRangeEnd: `contain ${isLast ? 100 : center + 12}%`,
+  };
+}
+
+export function Modes() {
+  return (
+    <section
+      id="modes"
+      aria-labelledby="modes-title"
+      className="scene relative h-[400vh] bg-black text-white"
+    >
+      <div className="sticky top-0 flex h-svh flex-col items-center px-6 pt-20 pb-10 text-center">
+        <h2 id="modes-title" className="text-3xl font-semibold tracking-tight md:text-4xl">
+          A light for every hour
+        </h2>
+        <p className="mt-3 max-w-md text-neutral-400">
+          Four modes, from a faint night glow to crisp daylight. Tap the ring or pick one in the
+          app.
+        </p>
+
+        <div className="relative my-6 w-full max-w-3xl flex-1">
+          <FrameSequence
+            sequence={modesSequence}
+            label="Lumen switching on and moving through its modes, from a dim amber Night glow to cool, bright Focus light."
+          />
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="relative mb-6 h-1 w-full max-w-xs rounded-full bg-linear-to-r from-[#ff8a2a] via-[#fff1dc] to-[#d6e4ff]"
+        >
+          {modes.map((mode, index) => (
+            <span
+              key={mode.id}
+              className="mode-tick absolute top-1/2 size-3 -translate-1/2 rounded-full border-2 border-black bg-white"
+              style={{
+                left: `${((mode.kelvin - warmest) / (coolest - warmest)) * 100}%`,
+                ...scrollRange(index),
+              }}
+            />
+          ))}
+        </div>
+
+        <ul className="callouts max-w-md">
+          {modes.map((mode, index) => (
+            <li key={mode.id} className="callout" style={scrollRange(index)}>
+              <span className="font-semibold">{mode.name}</span>{" "}
+              <span className="text-neutral-500 tabular-nums">{mode.kelvin} K</span>
+              <span className="block text-neutral-300">{mode.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

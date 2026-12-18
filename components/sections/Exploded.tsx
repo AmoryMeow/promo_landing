@@ -7,7 +7,7 @@ export function Exploded() {
     <section
       id="exploded"
       aria-labelledby="exploded-title"
-      className="exploded relative h-[400vh] bg-neutral-950 text-white"
+      className="scene relative h-[400vh] bg-neutral-950 text-white"
     >
       <div className="sticky top-0 flex h-svh flex-col items-center px-6 pt-20 pb-10">
         <h2 id="exploded-title" className="text-3xl font-semibold tracking-tight md:text-4xl">

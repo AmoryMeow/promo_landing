@@ -3,7 +3,7 @@ import { Colors } from "@/components/sections/Colors";
 import { Compare } from "@/components/sections/Compare";
 import { Exploded } from "@/components/sections/Exploded";
 import { Hero } from "@/components/sections/Hero";
-import { Sequence } from "@/components/sections/Sequence";
+import { Modes } from "@/components/sections/Modes";
 import { Specs } from "@/components/sections/Specs";
 
 export default function Home() {
@@ -11,7 +11,7 @@ export default function Home() {
     <main>
       <Hero />
       <Exploded />
-      <Sequence />
+      <Modes />
       <Specs />
       <Colors />
       <Compare />

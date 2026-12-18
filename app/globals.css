@@ -49,8 +49,8 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .exploded {
-      view-timeline-name: --exploded;
+    .scene {
+      view-timeline-name: --scene;
     }
 
     .callouts {
@@ -61,11 +61,21 @@ body {
       grid-area: 1 / 1;
       opacity: 0;
       animation: callout linear both;
-      animation-timeline: --exploded;
+      animation-timeline: --scene;
     }
 
     .callout:last-child {
       animation-name: callout-stay;
+    }
+
+    .mode-tick {
+      opacity: 0.35;
+      animation: mode-tick linear both;
+      animation-timeline: --scene;
+    }
+
+    .mode-tick:last-child {
+      animation-name: mode-tick-stay;
     }
   }
 }
@@ -95,5 +105,28 @@ body {
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes mode-tick {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  20%,
+  80% {
+    opacity: 1;
+    scale: 1.5;
+  }
+}
+
+@keyframes mode-tick-stay {
+  0% {
+    opacity: 0.35;
+  }
+  20%,
+  100% {
+    opacity: 1;
+    scale: 1.5;
   }
 }

@@ -14,10 +14,10 @@ export const explodedSequence = {
   height: 529,
 } as const satisfies FrameSequenceData;
 
-export const turntableSequence = {
-  path: "/frames/turntable",
+export const modesSequence = {
+  path: "/frames/modes",
   extension: "avif",
   count: 72,
-  width: 520,
-  height: 505,
+  width: 443,
+  height: 419,
 } as const satisfies FrameSequenceData;
