@@ -1,7 +1,13 @@
+import Image, { type StaticImageData } from "next/image";
+import go from "@/assets/models/go.png";
+import lumen from "@/assets/models/lumen.png";
+import pro from "@/assets/models/pro.png";
 import { formatPrice } from "@/lib/format";
-import { compareRows, featuredModelId, models, type CompareValue } from "@/lib/product";
+import { compareRows, featuredModelId, models, type CompareValue, type ModelId } from "@/lib/product";
 
 type Model = (typeof models)[number];
+
+const images: Record<ModelId, StaticImageData> = { go, lumen, pro };
 
 export function Compare() {
   return (
@@ -70,6 +76,12 @@ export function Compare() {
 function ModelHeading({ model }: { model: Model }) {
   return (
     <>
+      <Image
+        src={images[model.id]}
+        alt=""
+        sizes="(min-width: 768px) 25vw, 70vw"
+        className="mb-6 h-auto w-full"
+      />
       <span className="block text-xl font-semibold">{model.name}</span>
       <span className="mt-1 block text-sm text-neutral-500">{model.tagline}</span>
       <span className="mt-3 block text-lg">{formatPrice(model.priceCents)}</span>
