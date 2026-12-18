@@ -10,8 +10,8 @@ export const explodedSequence = {
   path: "/frames/exploded",
   extension: "avif",
   count: 72,
-  width: 404,
-  height: 529,
+  width: 286,
+  height: 466,
 } as const satisfies FrameSequenceData;
 
 export const modesSequence = {
