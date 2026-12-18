@@ -406,9 +406,10 @@ def area_light(name, location, size, power, target, shadow=True):
     obj.location = location
     bpy.context.scene.collection.objects.link(obj)
     look_at(obj, target)
+    return obj
 
 
-def build_stage(materials, dark_room):
+def build_stage(materials, dark_room, product):
     scene = bpy.context.scene
 
     target = bpy.data.objects.new("Target", None)
@@ -421,9 +422,16 @@ def build_stage(materials, dark_room):
     look_at(camera, target)
     scene.camera = camera
 
-    dim = 0.05 if dark_room else 1.0
-    area_light("Key", (-0.7, -0.6, 0.9), 0.8, 45 * dim, target, shadow=False)
-    area_light("Rim", (0.6, 0.7, 0.6), 0.4, 60 * dim, target, shadow=False)
+    dim = 0.35 if dark_room else 1.0
+    key = area_light("Key", (-0.7, -0.6, 0.9), 0.8, 45 * dim, target, shadow=False)
+    rim = area_light("Rim", (0.6, 0.7, 0.6), 0.4, 60 * dim, target, shadow=False)
+    if dark_room:
+        body = bpy.data.collections.new("LampBody")
+        for obj in product.children_recursive:
+            if obj.type == "MESH":
+                body.objects.link(obj)
+        for light in (key, rim):
+            light.light_linking.receiver_collection = body
     lamp = None
     if dark_room:
         lamp_data = bpy.data.lights.new("Lamp", "SPOT")
@@ -503,7 +511,7 @@ def main():
     apply_model(root, materials, args.model)
     rest = {name: obj.matrix_basis.copy() for name, obj in parts.items()}
     dark_room = args.mode == "modes"
-    stage = build_stage(materials, dark_room)
+    stage = build_stage(materials, dark_room, root)
     configure_render(args, dark_room)
     set_light(materials, stage["lamp"], 0.5 if args.mode == "still" else 0.0)
 

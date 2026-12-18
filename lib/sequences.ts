@@ -18,6 +18,6 @@ export const modesSequence = {
   path: "/frames/modes",
   extension: "avif",
   count: 72,
-  width: 443,
-  height: 419,
+  width: 341,
+  height: 420,
 } as const satisfies FrameSequenceData;
