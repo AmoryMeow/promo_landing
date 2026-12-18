@@ -5,10 +5,11 @@ import { useState } from "react";
 import chalk from "@/assets/colors/chalk.png";
 import graphite from "@/assets/colors/graphite.png";
 import sage from "@/assets/colors/sage.png";
+import steel from "@/assets/colors/steel.png";
 import terracotta from "@/assets/colors/terracotta.png";
 import { colors, type ColorId } from "@/lib/product";
 
-const images: Record<ColorId, StaticImageData> = { graphite, chalk, sage, terracotta };
+const images: Record<ColorId, StaticImageData> = { graphite, chalk, sage, terracotta, steel };
 
 export function ColorGallery() {
   const [selectedId, setSelectedId] = useState<ColorId>("graphite");

@@ -8,7 +8,8 @@ export const colors = [
   { id: "graphite", name: "Graphite", hex: "#2B2D30" },
   { id: "chalk", name: "Chalk", hex: "#E9E6E0" },
   { id: "sage", name: "Sage", hex: "#9AA79A" },
-  { id: "terracotta", name: "Terracotta", hex: "#C0674A" },
+  { id: "terracotta", name: "Terracotta", hex: "#7A3B28" },
+  { id: "steel", name: "Steel Blue", hex: "#4A6886" },
 ] as const satisfies readonly Color[];
 
 export type ColorId = (typeof colors)[number]["id"];

@@ -27,7 +27,7 @@ The product model is built from code by a Blender Python script. Requires Blende
 npm run render -- --color sage
 ```
 
-Product photos for the hero and the color gallery (four colors, about 20 minutes on CPU):
+Product photos for the hero and the color gallery (five colors, about 12 minutes on CPU):
 
 ```bash
 nice -n 10 npm run render:colors
@@ -41,7 +41,7 @@ nice -n 10 npm run render:frames
 
 After it finishes, update `width` and `height` in `lib/sequences.ts` to the size printed by the crop step.
 
-Options: `--mode still|exploded|modes`, `--frames 72`, `--t 0..1`, `--color graphite|chalk|sage|terracotta`, `--res 1080`, `--samples 128`, `--device gpu|cpu`, `--out blender/out/still.png`, `--save blender/out/lamp.blend`.
+Options: `--mode still|exploded|modes`, `--frames 72`, `--t 0..1`, `--color graphite|chalk|sage|terracotta|steel`, `--res 1080`, `--samples 128`, `--device gpu|cpu`, `--out blender/out/still.png`, `--save blender/out/lamp.blend`.
 
 ## Assets and licenses
 
