@@ -8,10 +8,11 @@ import bpy
 from mathutils import Matrix, Vector
 
 PALETTE = {
-    "graphite": "#2B2D30",
-    "chalk": "#E9E6E0",
-    "sage": "#9AA79A",
-    "terracotta": "#C0674A",
+    "graphite": {"hex": "#2B2D30", "matte": False},
+    "chalk": {"hex": "#E9E6E0", "matte": False},
+    "sage": {"hex": "#9AA79A", "matte": False},
+    "terracotta": {"hex": "#7A3B28", "matte": True},
+    "steel": {"hex": "#4A6886", "matte": False},
 }
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,7 +21,15 @@ CAMERAS = {
     "hero": {"distance": 1.15, "azimuth": -25, "elevation": 14, "target_z": 0.15},
     "wide": {"distance": 2.3, "azimuth": -25, "elevation": 12, "target_z": 0.4},
     "room": {"distance": 1.35, "azimuth": -25, "elevation": 16, "target_z": 0.13},
+    "lineup": {"distance": 1.7, "azimuth": -25, "elevation": 22, "target_z": 0.17},
 }
+
+MODELS = {
+    "go": {"scale": (0.85, 0.85, 0.78), "dock": False},
+    "lumen": {"scale": (1.0, 1.0, 1.0), "dock": False},
+    "pro": {"scale": (1.12, 1.12, 1.12), "dock": True},
+}
+DOCK_HEIGHT = 0.012
 
 MODES = [
     ((1.0, 0.72, 0.42, 1.0), 0.0),
@@ -57,6 +66,8 @@ def parse_args():
     parser = argparse.ArgumentParser(prog="lamp.py")
     parser.add_argument("--mode", choices=("still", "exploded", "modes"), default="still")
     parser.add_argument("--color", choices=PALETTE, default="sage")
+    parser.add_argument("--model", choices=MODELS, default="lumen")
+    parser.add_argument("--camera", choices=CAMERAS, default="hero", help="camera for still renders")
     parser.add_argument("--out", help="image file, or a folder for frame sequences")
     parser.add_argument("--frames", type=int, default=72)
     parser.add_argument("--t", type=float, help="render one frame of the animation at this progress, 0..1")
@@ -83,10 +94,11 @@ def material(name, color, **inputs):
     return mat
 
 
-def make_materials(body_hex):
+def make_materials(body):
     warm = (1.0, 0.72, 0.42, 1.0)
+    finish = {"Roughness": 0.75} if body["matte"] else {"Roughness": 0.45, "Coat Weight": 0.2}
     return {
-        "paint": material("Paint", hex_to_linear(body_hex), Roughness=0.45, **{"Coat Weight": 0.2}),
+        "paint": material("Paint", hex_to_linear(body["hex"]), **finish),
         "aluminium": material("Aluminium", (0.91, 0.92, 0.92, 1.0), Metallic=1.0, Roughness=0.32),
         "brass": material("Brass", (0.95, 0.78, 0.5, 1.0), Metallic=1.0, Roughness=0.25),
         "dark": material("Dark", hex_to_linear("#18181A"), Roughness=0.6),
@@ -95,6 +107,7 @@ def make_materials(body_hex):
         "shade_inner": material("ShadeInner", hex_to_linear("#F2EFEA"), Roughness=0.7),
         "table": material("Table", hex_to_linear("#151414"), Roughness=0.55),
         "chip": material("Chip", hex_to_linear("#0B0B0C"), Roughness=0.3),
+        "phone": material("Phone", hex_to_linear("#0B0B0C"), Roughness=0.4),
         "led": material(
             "LED",
             (1.0, 0.95, 0.85, 1.0),
@@ -318,6 +331,16 @@ def build_model(m):
     return root, parts
 
 
+def apply_model(root, materials, name):
+    preset = MODELS[name]
+    root.scale = preset["scale"]
+    if not preset["dock"]:
+        return
+    root.location.z = DOCK_HEIGHT
+    lathe("Dock", solid_profile(0.19, 0.0, DOCK_HEIGHT, 0.002, 0.004), materials["paint"])
+    boxes("Phone", [((0.072, 0.15, 0.008), (0.0, -0.13, DOCK_HEIGHT + 0.004), math.pi / 2)], materials["phone"])
+
+
 def ease(t, start, end):
     u = min(max((t - start) / (end - start), 0.0), 1.0)
     return u * u * (3 - 2 * u)
@@ -476,7 +499,8 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
     materials = make_materials(PALETTE[args.color])
-    _, parts = build_model(materials)
+    root, parts = build_model(materials)
+    apply_model(root, materials, args.model)
     rest = {name: obj.matrix_basis.copy() for name, obj in parts.items()}
     dark_room = args.mode == "modes"
     stage = build_stage(materials, dark_room)
@@ -492,7 +516,7 @@ def main():
         place_camera(stage, CAMERAS["room"])
 
     frame = {"exploded": exploded_frame, "modes": modes_frame}.get(args.mode)
-    place_camera(stage, CAMERAS["hero"])
+    place_camera(stage, CAMERAS[args.camera])
 
     if args.save:
         blend = project_path(args.save)
