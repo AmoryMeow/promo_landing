@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 CAMERAS = {
     "hero": {"distance": 1.15, "azimuth": -25, "elevation": 14, "target_z": 0.15},
+    "close": {"distance": 0.85, "azimuth": -25, "elevation": 14, "target_z": 0.15},
     "wide": {"distance": 2.3, "azimuth": -25, "elevation": 12, "target_z": 0.4},
     "room": {"distance": 1.35, "azimuth": -25, "elevation": 16, "target_z": 0.13},
     "lineup": {"distance": 1.7, "azimuth": -25, "elevation": 22, "target_z": 0.17},
@@ -99,11 +100,11 @@ def make_materials(body):
     finish = {"Roughness": 0.75} if body["matte"] else {"Roughness": 0.45, "Coat Weight": 0.2}
     return {
         "paint": material("Paint", hex_to_linear(body["hex"]), **finish),
-        "aluminium": material("Aluminium", (0.91, 0.92, 0.92, 1.0), Metallic=1.0, Roughness=0.32),
+        "aluminium": material("Aluminium", (0.91, 0.92, 0.92, 1.0), Metallic=1.0, Roughness=0.5),
         "brass": material("Brass", (0.95, 0.78, 0.5, 1.0), Metallic=1.0, Roughness=0.25),
         "dark": material("Dark", hex_to_linear("#18181A"), Roughness=0.6),
         "pcb": material("PCB", hex_to_linear("#123024"), Roughness=0.35),
-        "led_pcb": material("LedPCB", hex_to_linear("#101012"), Roughness=0.35),
+        "led_pcb": material("LedPCB", hex_to_linear("#101012"), Roughness=0.75),
         "shade_inner": material("ShadeInner", hex_to_linear("#F2EFEA"), Roughness=0.7),
         "table": material("Table", hex_to_linear("#151414"), Roughness=0.55),
         "chip": material("Chip", hex_to_linear("#0B0B0C"), Roughness=0.3),
@@ -116,10 +117,9 @@ def make_materials(body):
         ),
         "diffuser": material(
             "Diffuser",
-            (1.0, 1.0, 1.0, 1.0),
-            Roughness=0.55,
-            IOR=1.5,
-            **{"Transmission Weight": 1.0, "Emission Color": warm, "Emission Strength": 0.6},
+            hex_to_linear("#E4E2DE"),
+            Roughness=0.9,
+            **{"Emission Color": warm, "Emission Strength": 0.6},
         ),
     }
 
@@ -509,7 +509,7 @@ def main():
 
     def exploded_frame(t):
         explode(parts, rest, t)
-        place_camera(stage, blend_presets(CAMERAS["hero"], CAMERAS["wide"], ease(t, 0.0, 0.55)))
+        place_camera(stage, blend_presets(CAMERAS["close"], CAMERAS["wide"], ease(t, 0.0, 0.55)))
 
     def modes_frame(t):
         set_light(materials, stage["lamp"], t)
