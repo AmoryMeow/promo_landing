@@ -43,6 +43,12 @@ const top = Math.max(0, y0 - PAD);
 const cw = Math.min(w - 1, x1 + PAD) - left + 1;
 const ch = Math.min(h - 1, y1 + PAD) - top + 1;
 
+function radialFade(x, y) {
+  const dx = (x - (cw - 1) / 2) / (cw / 2);
+  const dy = (y - (ch - 1) / 2) / (ch / 2);
+  return Math.min(1, Math.max(0, (1 - Math.hypot(dx, dy)) / 0.35));
+}
+
 await mkdir(outDir, { recursive: true });
 
 for (const [i, { data, info }] of images.entries()) {
@@ -51,7 +57,7 @@ for (const [i, { data, info }] of images.entries()) {
     for (let x = 0; x < cw; x++) {
       const si = ((y + top) * w + (x + left)) * info.channels;
       const di = (y * cw + x) * 4;
-      const fade = Math.min(1, Math.min(x, y, cw - 1 - x, ch - 1 - y) / PAD);
+      const fade = opaque ? radialFade(x, y) : Math.min(1, Math.min(x, y, cw - 1 - x, ch - 1 - y) / PAD);
       out[di] = data[si];
       out[di + 1] = data[si + 1];
       out[di + 2] = data[si + 2];
