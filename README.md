@@ -27,6 +27,12 @@ The product model is built from code by a Blender Python script. Requires Blende
 npm run render -- --color sage
 ```
 
+Product photos for the hero and the color gallery (four colors, about 20 minutes on CPU):
+
+```bash
+nice -n 10 npm run render:colors
+```
+
 Final scroll frames (exploded view and light modes, about an hour on CPU):
 
 ```bash
