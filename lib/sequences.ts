@@ -9,15 +9,15 @@ export type FrameSequenceData = {
 export const explodedSequence = {
   path: "/frames/exploded",
   extension: "avif",
-  count: 72,
-  width: 356,
-  height: 490,
+  count: 129,
+  width: 510,
+  height: 725,
 } as const satisfies FrameSequenceData;
 
 export const modesSequence = {
   path: "/frames/modes",
   extension: "avif",
   count: 72,
-  width: 341,
-  height: 420,
+  width: 487,
+  height: 642,
 } as const satisfies FrameSequenceData;

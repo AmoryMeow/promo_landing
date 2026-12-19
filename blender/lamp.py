@@ -44,6 +44,7 @@ DIFFUSER_STRENGTH = 1.5
 LAMP_POWER = 12.0
 
 EXPLODE_GAP = 0.07
+EXPLODE_END = 0.9  # the last moving part stops here
 EXPLODE = [
     ("base", 0.015, 0),
     ("battery", 0.0135, 25),
@@ -71,6 +72,7 @@ def parse_args():
     parser.add_argument("--camera", choices=CAMERAS, default="hero", help="camera for still renders")
     parser.add_argument("--out", help="image file, or a folder for frame sequences")
     parser.add_argument("--frames", type=int, default=72)
+    parser.add_argument("--skip-existing", action="store_true", help="keep sequence frames that are already rendered")
     parser.add_argument("--t", type=float, help="render one frame of the animation at this progress, 0..1")
     parser.add_argument("--res", type=int, default=1080)
     parser.add_argument("--samples", type=int, default=128)
@@ -516,6 +518,7 @@ def main():
     set_light(materials, stage["lamp"], 0.5 if args.mode == "still" else 0.0)
 
     def exploded_frame(t):
+        t *= EXPLODE_END
         explode(parts, rest, t)
         place_camera(stage, blend_presets(CAMERAS["close"], CAMERAS["wide"], ease(t, 0.0, 0.55)))
 
@@ -539,8 +542,11 @@ def main():
     else:
         out_dir = project_path(args.out or f"blender/out/lamp-{args.mode}")
         for i in range(args.frames):
+            path = out_dir / f"{i:03d}.png"
+            if args.skip_existing and path.exists():
+                continue
             frame(i / (args.frames - 1))
-            render_frame(out_dir / f"{i:03d}.png")
+            render_frame(path)
 
 
 main()

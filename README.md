@@ -63,7 +63,7 @@ nice -n 10 npm run render:frames
 
 After it finishes, update `width` and `height` in `lib/sequences.ts` to the size printed by the crop step.
 
-Options: `--mode still|exploded|modes`, `--frames 72`, `--t 0..1`, `--color graphite|chalk|sage|terracotta|steel`, `--model go|lumen|pro`, `--camera hero|wide|room|lineup`, `--res 1080`, `--samples 128`, `--device gpu|cpu`, `--out blender/out/still.png`, `--save blender/out/lamp.blend`.
+Options: `--mode still|exploded|modes`, `--frames 72`, `--skip-existing`, `--t 0..1`, `--color graphite|chalk|sage|terracotta|steel`, `--model go|lumen|pro`, `--camera hero|wide|room|lineup`, `--res 1080`, `--samples 128`, `--device gpu|cpu`, `--out blender/out/still.png`, `--save blender/out/lamp.blend`.
 
 ## Assets and licenses
 
