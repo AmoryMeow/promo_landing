@@ -2,6 +2,8 @@ import { FrameSequence } from "@/components/ui/FrameSequence";
 import { features } from "@/lib/product";
 import { explodedSequence } from "@/lib/sequences";
 
+const calloutSpan = 100 / features.length;
+
 export function Exploded() {
   return (
     <section
@@ -28,10 +30,10 @@ export function Exploded() {
           {features.map((feature, index) => (
             <li
               key={feature.title}
-              className="callout"
+              className={index === 0 ? "callout callout-first" : "callout"}
               style={{
-                animationRangeStart: `contain ${28 + index * 18}%`,
-                animationRangeEnd: `contain ${48 + index * 18}%`,
+                animationRangeStart: `contain ${index * calloutSpan}%`,
+                animationRangeEnd: `contain ${(index + 1) * calloutSpan}%`,
               }}
             >
               <span className="font-semibold text-copper">{feature.title}</span>{" "}

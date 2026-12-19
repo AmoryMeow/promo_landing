@@ -65,6 +65,10 @@ body {
       animation-timeline: --scene;
     }
 
+    .callout-first {
+      animation-name: callout-leave;
+    }
+
     .callout:last-child {
       animation-name: callout-stay;
     }
@@ -86,8 +90,20 @@ body {
     opacity: 0;
     transform: translateY(16px);
   }
-  20%,
-  80% {
+  10%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes callout-leave {
+  0%,
+  90% {
     opacity: 1;
     transform: none;
   }
@@ -102,7 +118,7 @@ body {
     opacity: 0;
     transform: translateY(16px);
   }
-  20%,
+  10%,
   100% {
     opacity: 1;
     transform: none;
