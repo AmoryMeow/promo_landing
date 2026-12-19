@@ -19,6 +19,22 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Payments
+
+The Buy form creates a Stripe Checkout session and redirects to Stripe's hosted payment page. The page works without a key; only the purchase needs one.
+
+1. Copy the env template:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. In the Stripe Dashboard, open a sandbox (or turn on test mode), copy the **secret key** (`sk_test_...`) from Developers → API keys and put it in `.env.local`. Never use a live key here.
+3. Restart `npm run dev`.
+4. Pay with the test card `4242 4242 4242 4242`, any future date and any CVC.
+
+Prices are read from `lib/product.ts` on the server, so the form only sends the model and color ids. No products or webhooks need to be set up in Stripe. After payment, `/success` asks Stripe for the session and shows the order only if it is paid.
+
 ## Renders
 
 The product model is built from code by a Blender Python script. Requires Blender 5.3+ with the `blender` command on `PATH` (Homebrew's `brew install --cask blender` adds it).
