@@ -7,7 +7,7 @@ export function Colors() {
         id="colors-title"
         className="text-center text-3xl font-semibold tracking-tight text-balance md:text-4xl"
       >
-        Four colors. One copper heart.
+        Five colors. One warm glow.
       </h2>
       <ColorGallery />
     </section>
