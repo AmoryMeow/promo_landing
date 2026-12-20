@@ -10,6 +10,7 @@ Portfolio project: the product, name, logo, copy and prices are made up.
 - **Exploded view:** the lamp comes apart on scroll, drawn on a canvas from 129 rendered frames
 - **Light modes:** a second frame sequence takes the lamp from Off to Focus
 - **Phone app preview:** an interactive mockup that plays a short demo until you take over
+- **Rooms:** a carousel of three rendered interiors where the lamp lights up as each slide comes into view
 - **Color gallery:** five finishes, each with its own backdrop
 - **Specs and comparison:** animated counters and a table of three models
 - **Checkout:** a Server Action, Stripe's payment page and an order confirmation
@@ -74,6 +75,12 @@ Model photos for the comparison (Lumen Go, Lumen, Lumen Pro in Steel Blue, about
 nice -n 10 npm run render:models
 ```
 
+Rooms for the carousel (`blender/room.py`, six images). The script first downloads the furniture from Poly Haven into `blender/assets/`, which is not committed:
+
+```bash
+nice -n 10 npm run render:rooms
+```
+
 Final scroll frames (exploded view and light modes, about an hour on CPU):
 
 ```bash
@@ -90,4 +97,5 @@ Options: `--mode still|exploded|modes`, `--frames 72`, `--skip-existing`, `--t 0
 |---|---|---|
 | Lumen 3D model and renders | Generated procedurally by a Blender Python script in this repo (`blender/`) | Own work |
 | Studio HDRI (`studio.exr`, used for reflections) | Bundled with Blender, by Greg Zaal / Poly Haven | CC0 |
+| Furniture, plants and props in the room renders | [Poly Haven](https://polyhaven.com), list in `blender/fetch-assets.mjs` | CC0 |
 | Geist font | Vercel, via `next/font` | SIL Open Font License 1.1 |

@@ -5,6 +5,7 @@ import { Compare } from "@/components/sections/Compare";
 import { Exploded } from "@/components/sections/Exploded";
 import { Hero } from "@/components/sections/Hero";
 import { Modes } from "@/components/sections/Modes";
+import { Rooms } from "@/components/sections/Rooms";
 import { Specs } from "@/components/sections/Specs";
 import { ScrollTimelineFallback } from "@/components/ui/ScrollTimelineFallback";
 
@@ -15,6 +16,7 @@ export default function Home() {
       <Exploded />
       <Modes />
       <AppSync />
+      <Rooms />
       <Specs />
       <Colors />
       <Compare />
