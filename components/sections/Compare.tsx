@@ -17,7 +17,11 @@ export function Compare() {
         Which Lumen is right for you?
       </SectionTitle>
 
-      <ul className="-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden">
+      <ul
+        tabIndex={0}
+        aria-label="Lumen models"
+        className="-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 -outline-offset-2 outline-accent focus-visible:outline-2 md:hidden"
+      >
         {models.map((model) => (
           <li key={model.id} className="relative w-[85%] shrink-0 snap-start rounded-3xl bg-mist/50 p-6">
             <ModelHeading model={model} />
