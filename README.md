@@ -5,6 +5,8 @@ Portfolio project: the product, name, logo, copy and prices are made up.
 
 **Live:** https://promo-landing-five.vercel.app
 
+[![Four sections of the page: hero, exploded view, phone app and bedroom scene](docs/screenshot.jpg)](https://promo-landing-five.vercel.app)
+
 ## What's inside
 
 - **Exploded view:** the lamp comes apart on scroll, drawn on a canvas from 129 rendered frames
@@ -16,6 +18,12 @@ Portfolio project: the product, name, logo, copy and prices are made up.
 - **Checkout:** a Server Action, Stripe's payment page and an order confirmation
 
 Phones load every second frame, and with `prefers-reduced-motion` the page shows still images instead of scroll animations.
+
+## Performance
+
+Lighthouse 13.9 on the live site, December 2026. The report shown is the median of three runs by Largest Contentful Paint; the mobile performance score varies between runs (83 to 100 that day).
+
+![Lighthouse report: 100 for performance, accessibility, best practices and SEO on mobile and desktop](docs/lighthouse.png)
 
 ## Stack
 
