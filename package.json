@@ -10,6 +10,7 @@
     "render": "blender -b -P blender/lamp.py --",
     "render:colors": "for c in graphite chalk sage terracotta steel; do npm run render -- --color $c --res 1600 --samples 64 --out blender/out/colors/$c-raw.png || exit 1; done && npm run crop -- blender/out/colors/*-raw.png assets/colors",
     "render:models": "for m in go lumen pro; do npm run render -- --model $m --color steel --camera lineup --res 1200 --samples 64 --out blender/out/models/$m-raw.png || exit 1; done && npm run crop -- blender/out/models/*-raw.png assets/models",
+    "render:rooms": "node blender/fetch-assets.mjs && for r in living bedroom shelf; do for l in off on; do blender -b --python-exit-code 1 -P blender/room.py -- --scene $r --light $l --width 2240 --height 1260 --samples 96 --out assets/rooms/$r-$l.webp || exit 1; done; done",
     "crop": "node blender/crop.mjs",
     "render:frames": "npm run render -- --mode exploded --device cpu --frames 129 --res 800 --samples 48 --out blender/out/exploded && npm run render -- --mode modes --color steel --device cpu --frames 72 --res 800 --samples 48 --out blender/out/modes && npm run crop -- blender/out/exploded/*.png public/frames/exploded --avif && npm run crop -- blender/out/modes/*.png public/frames/modes --avif --opaque"
   },

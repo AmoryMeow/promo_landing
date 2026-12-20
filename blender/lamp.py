@@ -549,4 +549,5 @@ def main():
             render_frame(path)
 
 
-main()
+if __name__ == "__main__":
+    main()

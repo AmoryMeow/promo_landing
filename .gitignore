@@ -44,6 +44,7 @@ next-env.d.ts
 # blender
 *.blend1
 /blender/out/
+/blender/assets/
 
 # local tool settings
 .claude/settings.local.json
