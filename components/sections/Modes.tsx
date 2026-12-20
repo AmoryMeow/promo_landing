@@ -1,5 +1,6 @@
 import { FrameSequence } from "@/components/ui/FrameSequence";
 import { modes } from "@/lib/product";
+import { scrollRange } from "@/lib/scroll-range";
 import { modesSequence } from "@/lib/sequences";
 
 const coolest = Math.max(...modes.map((mode) => mode.kelvin));
@@ -9,13 +10,10 @@ const scaleGradient = `linear-gradient(to right, ${modes
   .map((mode) => `${mode.hex} ${scalePosition(mode.kelvin)}%`)
   .join(", ")})`;
 
-function scrollRange(index: number) {
+function modeRange(index: number) {
   const center = ((index + 1) / modes.length) * 100;
   const isLast = index === modes.length - 1;
-  return {
-    animationRangeStart: `contain ${center - (isLast ? 12 : 10)}%`,
-    animationRangeEnd: `contain ${isLast ? 100 : center + 12}%`,
-  };
+  return scrollRange(center - (isLast ? 12 : 10), isLast ? 100 : center + 12);
 }
 
 export function Modes() {
@@ -43,7 +41,7 @@ export function Modes() {
 
         <div
           aria-hidden="true"
-          className="relative mb-6 h-1 w-full max-w-xs rounded-full"
+          className="relative mb-6 h-1 w-full shrink-0 max-w-xs rounded-full"
           style={{ backgroundImage: scaleGradient }}
         >
           {modes.map((mode, index) => (
@@ -52,7 +50,7 @@ export function Modes() {
               className="mode-tick absolute top-1/2 size-3 -translate-1/2 rounded-full border-2 border-black bg-white"
               style={{
                 left: `${scalePosition(mode.kelvin)}%`,
-                ...scrollRange(index),
+                ...modeRange(index),
               }}
             />
           ))}
@@ -60,7 +58,7 @@ export function Modes() {
 
         <ul className="callouts max-w-md">
           {modes.map((mode, index) => (
-            <li key={mode.id} className="callout" style={scrollRange(index)}>
+            <li key={mode.id} className="callout" style={modeRange(index)}>
               <span className="font-semibold">{mode.name}</span>{" "}
               <span className="text-neutral-500 tabular-nums">{mode.kelvin} K</span>
               <span className="block text-neutral-300">{mode.text}</span>

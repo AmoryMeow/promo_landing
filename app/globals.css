@@ -51,38 +51,51 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .callouts {
+    display: grid;
+  }
+
+  .callout {
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: callout linear both;
+  }
+
+  .callout-first {
+    animation-name: callout-leave;
+  }
+
+  .callout:last-child {
+    animation-name: callout-stay;
+  }
+
+  .mode-tick {
+    opacity: 0.35;
+    animation: mode-tick linear both;
+  }
+
+  .mode-tick:last-child {
+    animation-name: mode-tick-stay;
+  }
+
   @supports (animation-timeline: view()) {
     .scene {
       view-timeline-name: --scene;
     }
 
-    .callouts {
-      display: grid;
-    }
-
-    .callout {
-      grid-area: 1 / 1;
-      opacity: 0;
-      animation: callout linear both;
-      animation-timeline: --scene;
-    }
-
-    .callout-first {
-      animation-name: callout-leave;
-    }
-
-    .callout:last-child {
-      animation-name: callout-stay;
-    }
-
+    .callout,
     .mode-tick {
-      opacity: 0.35;
-      animation: mode-tick linear both;
       animation-timeline: --scene;
+      animation-range: contain calc(var(--from) * 1%) contain calc(var(--to) * 1%);
     }
+  }
 
-    .mode-tick:last-child {
-      animation-name: mode-tick-stay;
+  /* ScrollTimelineFallback moves these animations along with the scroll. */
+  @supports not (animation-timeline: view()) {
+    .callout,
+    .mode-tick {
+      animation-duration: 1s;
+      animation-play-state: paused;
     }
   }
 }

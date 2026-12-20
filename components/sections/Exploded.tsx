@@ -1,5 +1,6 @@
 import { FrameSequence } from "@/components/ui/FrameSequence";
 import { features } from "@/lib/product";
+import { scrollRange } from "@/lib/scroll-range";
 import { explodedSequence } from "@/lib/sequences";
 
 const calloutSpan = 100 / features.length;
@@ -31,10 +32,7 @@ export function Exploded() {
             <li
               key={feature.title}
               className={index === 0 ? "callout callout-first" : "callout"}
-              style={{
-                animationRangeStart: `contain ${index * calloutSpan}%`,
-                animationRangeEnd: `contain ${(index + 1) * calloutSpan}%`,
-              }}
+              style={scrollRange(index * calloutSpan, (index + 1) * calloutSpan)}
             >
               <span className="font-semibold text-accent-light">{feature.title}</span>{" "}
               <span className="text-neutral-300">{feature.text}</span>

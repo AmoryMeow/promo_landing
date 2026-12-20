@@ -140,7 +140,7 @@ export function PhoneMockup() {
     <div className="relative mx-auto w-fit" style={{ "--glow": color } as CSSProperties}>
       <div
         aria-hidden="true"
-        className="absolute -inset-20 rounded-full bg-(--glow) blur-3xl transition-[opacity,background-color] duration-700"
+        className="absolute -inset-36 bg-(--glow) mask-[radial-gradient(closest-side,#000_45%,rgb(0_0_0/0.5)_65%,rgb(0_0_0/0.15)_83%,transparent)] transition-[opacity,background-color] duration-700"
         style={{ opacity: isOn ? 0.1 + level * 0.35 : 0 }}
       />
 

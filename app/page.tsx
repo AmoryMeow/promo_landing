@@ -6,6 +6,7 @@ import { Exploded } from "@/components/sections/Exploded";
 import { Hero } from "@/components/sections/Hero";
 import { Modes } from "@/components/sections/Modes";
 import { Specs } from "@/components/sections/Specs";
+import { ScrollTimelineFallback } from "@/components/ui/ScrollTimelineFallback";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Colors />
       <Compare />
       <Buy />
+      <ScrollTimelineFallback />
     </main>
   );
 }
