@@ -27,7 +27,7 @@ export function Compare() {
                   key={row.label}
                   className="flex justify-between gap-4 border-t border-neutral-200 py-3 text-sm"
                 >
-                  <dt className="text-neutral-500">{row.label}</dt>
+                  <dt className="text-neutral-600">{row.label}</dt>
                   <dd className="text-right">
                     <CompareCell value={row.values[model.id]} />
                   </dd>
@@ -55,7 +55,7 @@ export function Compare() {
         <tbody>
           {compareRows.map((row) => (
             <tr key={row.label} className="border-t border-neutral-200">
-              <th scope="row" className="py-4 pr-4 text-sm font-medium text-neutral-500">
+              <th scope="row" className="py-4 pr-4 font-medium text-neutral-600">
                 {row.label}
               </th>
               {models.map((model) => (
@@ -81,7 +81,7 @@ function ModelHeading({ model }: { model: Model }) {
         className="mb-6 h-auto w-full"
       />
       <span className="block text-xl font-semibold">{model.name}</span>
-      <span className="mt-1 block text-sm text-neutral-500">{model.tagline}</span>
+      <span className="mt-1 block text-sm text-neutral-600">{model.tagline}</span>
       <span className="mt-3 block text-lg">{formatPrice(model.priceCents)}</span>
       {model.id === featuredModelId && (
         <span className="mt-2 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
