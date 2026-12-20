@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SectionLead, SectionTitle } from "@/components/ui/SectionHeading";
 import { formatPrice } from "@/lib/format";
 import { getOrder } from "@/lib/orders";
 
@@ -33,23 +34,21 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
   if (!order) {
     return (
       <>
-        <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-          Payment not completed
-        </h1>
-        <p className="mt-4 max-w-md text-neutral-600">
+        <SectionTitle as="h1">Payment not completed</SectionTitle>
+        <SectionLead className="max-w-md text-neutral-600">
           We couldn&apos;t confirm this payment. No money was taken. You can try again from the
           order form.
-        </p>
+        </SectionLead>
       </>
     );
   }
 
   return (
     <>
-      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Thank you!</h1>
-      <p className="mt-4 max-w-md text-lg text-neutral-600">
+      <SectionTitle as="h1">Thank you!</SectionTitle>
+      <SectionLead className="max-w-md text-neutral-600">
         Your {order.name} is on its way. You paid {formatPrice(order.amountCents)}.
-      </p>
+      </SectionLead>
       <p className="mt-2 text-sm text-neutral-600">This was a Stripe test payment.</p>
     </>
   );

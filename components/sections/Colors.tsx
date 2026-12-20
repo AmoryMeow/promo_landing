@@ -1,15 +1,13 @@
 import { ColorGallery } from "@/components/ui/ColorGallery";
+import { SectionTitle } from "@/components/ui/SectionHeading";
 
 export function Colors() {
   return (
     <section id="colors" aria-labelledby="colors-title">
       <ColorGallery>
-        <h2
-          id="colors-title"
-          className="text-center text-3xl font-semibold tracking-tight text-balance md:text-4xl"
-        >
-          Five colors. One warm glow.
-        </h2>
+        <SectionTitle id="colors-title" className="text-center">
+          Five colors. One&nbsp;warm&nbsp;glow.
+        </SectionTitle>
       </ColorGallery>
     </section>
   );

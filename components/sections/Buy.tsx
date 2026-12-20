@@ -1,5 +1,6 @@
 import { createCheckout } from "@/app/actions/checkout";
 import { ColorPicker } from "@/components/ui/ColorPicker";
+import { SectionLead, SectionTitle } from "@/components/ui/SectionHeading";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { formatPrice } from "@/lib/format";
 import { featuredModelId, models } from "@/lib/product";
@@ -8,10 +9,8 @@ export function Buy() {
   return (
     <section id="buy" aria-labelledby="buy-title" className="bg-mist px-6 py-24 md:py-32">
       <div className="mx-auto max-w-xl text-center">
-        <h2 id="buy-title" className="text-4xl font-semibold tracking-tight md:text-5xl">
-          Bring Lumen home.
-        </h2>
-        <p className="mt-3 text-neutral-600">Free shipping and 30-day returns.</p>
+        <SectionTitle id="buy-title">Bring Lumen home.</SectionTitle>
+        <SectionLead className="text-neutral-600">Free shipping and 30-day returns.</SectionLead>
       </div>
 
       <form action={createCheckout} className="mx-auto mt-12 max-w-xl space-y-10">

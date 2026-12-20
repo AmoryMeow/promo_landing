@@ -1,4 +1,5 @@
 import { FrameSequence } from "@/components/ui/FrameSequence";
+import { SectionLead, SectionTitle } from "@/components/ui/SectionHeading";
 import { modes } from "@/lib/product";
 import { scrollRange } from "@/lib/scroll-range";
 import { modesSequence } from "@/lib/sequences";
@@ -24,13 +25,11 @@ export function Modes() {
       className="scene relative h-[400vh] bg-black text-white"
     >
       <div className="sticky top-0 flex h-svh flex-col items-center px-6 pt-20 pb-10 text-center">
-        <h2 id="modes-title" className="text-3xl font-semibold tracking-tight md:text-4xl">
-          A light for every hour
-        </h2>
-        <p className="mt-3 max-w-md text-neutral-400">
+        <SectionTitle id="modes-title">A light for every hour.</SectionTitle>
+        <SectionLead className="max-w-md text-neutral-400">
           Four modes, from a faint night glow to crisp daylight. Tap the ring or pick one in the
           app.
-        </p>
+        </SectionLead>
 
         <div className="relative my-6 w-full max-w-3xl flex-1">
           <FrameSequence

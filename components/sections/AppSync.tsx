@@ -1,4 +1,5 @@
 import { PhoneMockup } from "@/components/ui/PhoneMockup";
+import { SectionLead, SectionTitle } from "@/components/ui/SectionHeading";
 
 export function AppSync() {
   return (
@@ -9,13 +10,11 @@ export function AppSync() {
     >
       <div className="mx-auto grid max-w-5xl items-center gap-16 md:grid-cols-2">
         <div className="text-center md:text-left">
-          <h2 id="app-title" className="text-3xl font-semibold tracking-tight md:text-5xl">
-            Your light, remembered.
-          </h2>
-          <p className="mt-4 text-lg text-neutral-400">
+          <SectionTitle id="app-title">Your light, remembered.</SectionTitle>
+          <SectionLead className="text-neutral-400">
             Lumen syncs with the app over Bluetooth and Wi-Fi. Save a scene once and bring it back
             with a tap, on a schedule, or from the touch ring.
-          </p>
+          </SectionLead>
         </div>
 
         <PhoneMockup />

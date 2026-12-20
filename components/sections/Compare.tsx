@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import go from "@/assets/models/go.png";
 import lumen from "@/assets/models/lumen.png";
 import pro from "@/assets/models/pro.png";
+import { SectionTitle } from "@/components/ui/SectionHeading";
 import { formatPrice } from "@/lib/format";
 import { compareRows, featuredModelId, models, type CompareValue, type ModelId } from "@/lib/product";
 
@@ -12,12 +13,9 @@ const images: Record<ModelId, StaticImageData> = { go, lumen, pro };
 export function Compare() {
   return (
     <section id="compare" aria-labelledby="compare-title" className="bg-white px-6 py-24 md:py-32">
-      <h2
-        id="compare-title"
-        className="text-center text-3xl font-semibold tracking-tight text-balance md:text-4xl"
-      >
+      <SectionTitle id="compare-title" className="text-center">
         Which Lumen is right for you?
-      </h2>
+      </SectionTitle>
 
       <ul className="-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden">
         {models.map((model) => (

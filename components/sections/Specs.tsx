@@ -1,15 +1,13 @@
 import { Counter } from "@/components/ui/Counter";
+import { SectionTitle } from "@/components/ui/SectionHeading";
 import { specs } from "@/lib/product";
 
 export function Specs() {
   return (
     <section id="specs" aria-labelledby="specs-title" className="bg-white px-6 py-24 md:py-32">
-      <h2
-        id="specs-title"
-        className="text-center text-3xl font-semibold tracking-tight text-balance md:text-4xl"
-      >
+      <SectionTitle id="specs-title" className="text-center">
         Small on the counter. Big where it counts.
-      </h2>
+      </SectionTitle>
 
       <dl className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-12 text-center md:grid-cols-4">
         {specs.map((spec) => (
