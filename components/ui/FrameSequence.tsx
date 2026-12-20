@@ -109,5 +109,8 @@ export function FrameSequence({ sequence, label }: FrameSequenceProps) {
     };
   });
 
-  return <canvas ref={canvasRef} role="img" aria-label={label} className="size-full" />;
+  // Out of the flow: otherwise the canvas bitmap size keeps the parent from shrinking.
+  return (
+    <canvas ref={canvasRef} role="img" aria-label={label} className="absolute inset-0 size-full" />
+  );
 }
