@@ -12,7 +12,7 @@ export function Header() {
         </SectionLink>
         <SectionLink
           section="buy"
-          className="rounded-full bg-copper px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
         >
           Buy
         </SectionLink>

@@ -12,11 +12,17 @@ import { colors, type ColorId } from "@/lib/product";
 
 const images: Record<ColorId, StaticImageData> = { graphite, chalk, sage, terracotta, steel };
 
-export function ColorGallery() {
+export function ColorGallery({ children }: { children: React.ReactNode }) {
   const [selectedId, setSelectedId] = useState<ColorId>("graphite");
+  const selected = colors.find((color) => color.id === selectedId) ?? colors[0];
+
   return (
-    <div className="mt-12">
-      <div className="relative mx-auto aspect-[806/1182] w-full max-w-sm">
+    <div
+      className="px-6 py-24 transition-colors duration-500 md:py-32"
+      style={{ backgroundColor: selected.backdrop }}
+    >
+      {children}
+      <div className="relative mx-auto mt-12 aspect-[806/1182] w-full max-w-sm">
         {colors.map((color) => {
           const isSelected = color.id === selectedId;
           return (
@@ -34,12 +40,7 @@ export function ColorGallery() {
 
       <fieldset className="mt-10 flex flex-col items-center">
         <legend className="sr-only">Color</legend>
-        <ColorSwatches
-          name="color"
-          selectedId={selectedId}
-          onSelect={setSelectedId}
-          offsetClassName="ring-offset-neutral-100"
-        />
+        <ColorSwatches name="color" selectedId={selectedId} onSelect={setSelectedId} />
       </fieldset>
     </div>
   );

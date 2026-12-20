@@ -14,7 +14,7 @@ export function SubmitButton({ children, pendingText }: SubmitButtonProps) {
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-full bg-copper px-6 py-3 text-lg font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper disabled:opacity-60"
+      className="w-full rounded-full bg-accent px-6 py-3 text-lg font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:opacity-60"
     >
       {pending ? pendingText : children}
     </button>

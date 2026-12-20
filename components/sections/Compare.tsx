@@ -21,7 +21,7 @@ export function Compare() {
 
       <ul className="-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden">
         {models.map((model) => (
-          <li key={model.id} className="relative w-[85%] shrink-0 snap-start rounded-3xl bg-neutral-50 p-6">
+          <li key={model.id} className="relative w-[85%] shrink-0 snap-start rounded-3xl bg-mist/50 p-6">
             <ModelHeading model={model} />
             <dl className="mt-6">
               {compareRows.map((row) => (
@@ -86,7 +86,7 @@ function ModelHeading({ model }: { model: Model }) {
       <span className="mt-1 block text-sm text-neutral-500">{model.tagline}</span>
       <span className="mt-3 block text-lg">{formatPrice(model.priceCents)}</span>
       {model.id === featuredModelId && (
-        <span className="mt-2 inline-block rounded-full bg-copper/10 px-2.5 py-0.5 text-xs font-medium text-copper">
+        <span className="mt-2 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
           Most popular
         </span>
       )}
@@ -101,7 +101,7 @@ function CompareCell({ value }: { value: CompareValue }) {
 
   return (
     <>
-      <span aria-hidden="true" className={value ? "text-copper" : "text-neutral-300"}>
+      <span aria-hidden="true" className={value ? "text-accent" : "text-neutral-300"}>
         {value ? "✓" : "—"}
       </span>
       <span className="sr-only">{value ? "Yes" : "No"}</span>

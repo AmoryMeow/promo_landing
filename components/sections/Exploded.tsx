@@ -36,7 +36,7 @@ export function Exploded() {
                 animationRangeEnd: `contain ${(index + 1) * calloutSpan}%`,
               }}
             >
-              <span className="font-semibold text-copper">{feature.title}</span>{" "}
+              <span className="font-semibold text-accent-light">{feature.title}</span>{" "}
               <span className="text-neutral-300">{feature.text}</span>
             </li>
           ))}

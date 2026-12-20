@@ -10,7 +10,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
 
-  --color-copper: #b87333;
+  --color-accent: #3f5f82;
+  --color-accent-light: #8db4dc;
+  --color-mist: #e3edf7;
   --color-graphite: #2b2d30;
   --color-chalk: #e9e6e0;
   --color-sage: #9aa79a;

@@ -4,10 +4,9 @@ type ColorSwatchesProps = {
   name: string;
   selectedId: ColorId;
   onSelect: (id: ColorId) => void;
-  offsetClassName: string;
 };
 
-export function ColorSwatches({ name, selectedId, onSelect, offsetClassName }: ColorSwatchesProps) {
+export function ColorSwatches({ name, selectedId, onSelect }: ColorSwatchesProps) {
   const selected = colors.find((color) => color.id === selectedId) ?? colors[0];
 
   return (
@@ -16,7 +15,7 @@ export function ColorSwatches({ name, selectedId, onSelect, offsetClassName }: C
         {colors.map((color) => (
           <label
             key={color.id}
-            className={`relative size-9 cursor-pointer rounded-full ring-neutral-900 ring-offset-4 ${offsetClassName} has-checked:ring-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-8 has-focus-visible:outline-copper`}
+            className="relative size-9 cursor-pointer rounded-full outline-offset-4 outline-neutral-900 has-checked:outline-2 has-focus-visible:ring-4 has-focus-visible:ring-accent"
           >
             <input
               type="radio"

@@ -12,13 +12,13 @@ type SearchParams = PageProps<"/success">["searchParams"];
 
 export default function SuccessPage({ searchParams }: PageProps<"/success">) {
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center bg-stone-100 px-6 text-center">
-      <Suspense fallback={<p className="text-neutral-500">Checking your payment…</p>}>
+    <main className="flex min-h-svh flex-col items-center justify-center bg-mist px-6 text-center">
+      <Suspense fallback={<p className="text-neutral-600">Checking your payment…</p>}>
         <OrderStatus searchParams={searchParams} />
       </Suspense>
       <Link
         href="/"
-        className="mt-10 rounded-full bg-copper px-6 py-3 font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper"
+        className="mt-10 rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Back to Lumen
       </Link>
@@ -50,7 +50,7 @@ async function OrderStatus({ searchParams }: { searchParams: SearchParams }) {
       <p className="mt-4 max-w-md text-lg text-neutral-600">
         Your {order.name} is on its way. You paid {formatPrice(order.amountCents)}.
       </p>
-      <p className="mt-2 text-sm text-neutral-500">This was a Stripe test payment.</p>
+      <p className="mt-2 text-sm text-neutral-600">This was a Stripe test payment.</p>
     </>
   );
 }

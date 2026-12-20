@@ -2,14 +2,15 @@ type Color = {
   id: string;
   name: string;
   hex: `#${string}`;
+  backdrop: `#${string}`;
 };
 
 export const colors = [
-  { id: "graphite", name: "Graphite", hex: "#2B2D30" },
-  { id: "chalk", name: "Chalk", hex: "#E9E6E0" },
-  { id: "sage", name: "Sage", hex: "#9AA79A" },
-  { id: "terracotta", name: "Terracotta", hex: "#7A3B28" },
-  { id: "steel", name: "Steel Blue", hex: "#4A6886" },
+  { id: "graphite", name: "Graphite", hex: "#2B2D30", backdrop: "#FFE3BD" },
+  { id: "chalk", name: "Chalk", hex: "#E9E6E0", backdrop: "#DEC7AA" },
+  { id: "sage", name: "Sage", hex: "#9AA79A", backdrop: "#DCEAD9" },
+  { id: "terracotta", name: "Terracotta", hex: "#7A3B28", backdrop: "#F8DCCD" },
+  { id: "steel", name: "Steel Blue", hex: "#4A6886", backdrop: "#D9E7F5" },
 ] as const satisfies readonly Color[];
 
 export type ColorId = (typeof colors)[number]["id"];
