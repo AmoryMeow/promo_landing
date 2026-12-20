@@ -45,8 +45,9 @@ export function Buy() {
 
         <div>
           <SubmitButton pendingText="Opening checkout…">Buy</SubmitButton>
-          <p className="mt-3 text-center text-xs text-neutral-600">
-            Stripe test mode: no real charges. Use card 4242 4242 4242 4242.
+          <p className="mt-3 text-center text-xs text-balance text-neutral-600">
+            Stripe test mode: no real charges. Use card{" "}
+            <span className="whitespace-nowrap">4242 4242 4242 4242</span>.
           </p>
         </div>
       </form>
