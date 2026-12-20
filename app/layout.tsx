@@ -10,10 +10,16 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const title = "Lumen — Light that knows the hour.";
+const description =
+  "Lumen is a smart table lamp with light modes, saved scenes and a phone app. A fictional product built as a portfolio project.";
+
 export const metadata: Metadata = {
-  title: "Lumen — Light that knows the hour.",
-  description:
-    "Lumen is a smart table lamp with light modes, saved scenes and a phone app. A fictional product built as a portfolio project.",
+  metadataBase: new URL("https://promo-landing-five.vercel.app"),
+  title,
+  description,
+  openGraph: { type: "website", url: "/", siteName: "Lumen", title, description },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
