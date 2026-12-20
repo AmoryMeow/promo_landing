@@ -16,7 +16,6 @@ export function AppSync() {
             Lumen syncs with the app over Bluetooth and Wi-Fi. Save a scene once and bring it back
             with a tap, on a schedule, or from the touch ring.
           </p>
-          <p className="mt-6 text-sm text-neutral-500">Try it: the preview is live.</p>
         </div>
 
         <PhoneMockup />

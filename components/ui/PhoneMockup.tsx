@@ -1,15 +1,43 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { scenes, schedules } from "@/lib/phone-app";
 import { modes, type ModeId } from "@/lib/product";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const OFF_COLOR = "#404040";
+const SLIDER_THUMB = 16;
+
+const demoScene = scenes[0];
+const demoBrightness = 60;
+
+function centerOf(element: HTMLElement) {
+  return {
+    x: element.offsetLeft + element.offsetWidth / 2,
+    y: element.offsetTop + element.offsetHeight / 2,
+  };
+}
+
+function sliderPoint(slider: HTMLElement, value: number) {
+  const track = slider.offsetWidth - SLIDER_THUMB;
+  return {
+    x: slider.offsetLeft + SLIDER_THUMB / 2 + (track * (value - 1)) / 99,
+    y: centerOf(slider).y,
+  };
+}
 
 export function PhoneMockup() {
   const [isOn, setIsOn] = useState(true);
   const [modeId, setModeId] = useState<ModeId>("relax");
-  const [brightness, setBrightness] = useState(60);
+  const [brightness, setBrightness] = useState(demoBrightness);
+  const [isTouched, setIsTouched] = useState(false);
+  const phoneRef = useRef<HTMLDivElement>(null);
+  const fingerRef = useRef<HTMLSpanElement>(null);
+  const demoRef = useRef<gsap.core.Timeline>(null);
   const modeGroup = useId();
   const brightnessId = useId();
 
@@ -23,9 +51,90 @@ export function PhoneMockup() {
   }
 
   function changeBrightness(value: number) {
+    takeOver();
     setBrightness(value);
     setIsOn(true);
   }
+
+  function selectScene(scene: (typeof scenes)[number]) {
+    selectMode(scene.modeId);
+    setBrightness(scene.brightness);
+  }
+
+  function takeOver() {
+    demoRef.current?.kill();
+    setIsTouched(true);
+  }
+
+  useGSAP(() => {
+    const phone = phoneRef.current;
+    const finger = fingerRef.current;
+    if (!phone || !finger) return;
+
+    const find = (name: string) => phone.querySelector<HTMLElement>(`[data-demo="${name}"]`)!;
+    const ripple = finger.firstElementChild;
+
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      const demo = gsap.timeline({
+        repeat: 2,
+        repeatDelay: 0.6,
+        scrollTrigger: {
+          trigger: phone,
+          start: "top 60%",
+          end: "bottom 20%",
+          toggleActions: "play pause resume pause",
+        },
+      });
+      demoRef.current = demo;
+
+      const moveTo = (point: () => { x: number; y: number }) =>
+        demo.to(finger, {
+          x: () => point().x,
+          y: () => point().y,
+          autoAlpha: 1,
+          duration: 0.8,
+          ease: "power2.inOut",
+        });
+
+      const tap = (name: string, action: () => void) => {
+        moveTo(() => centerOf(find(name)));
+        demo
+          .to(finger, { scale: 0.75, duration: 0.15 })
+          .call(action)
+          .fromTo(ripple, { scale: 1, opacity: 0.8 }, { scale: 2.4, opacity: 0, duration: 0.6 })
+          .to(finger, { scale: 1, duration: 0.2 }, "<")
+          .to({}, { duration: 0.7 });
+      };
+
+      gsap.set(finger, { xPercent: -50, yPercent: -50, x: 144, y: 420 });
+
+      tap("focus", () => selectMode("focus"));
+      tap(demoScene.name, () => selectScene(demoScene));
+
+      const level = { value: demoScene.brightness as number };
+      const drag = { duration: 1.2, ease: "power1.inOut" };
+      moveTo(() => sliderPoint(find("brightness"), demoScene.brightness));
+      demo
+        .to(finger, { scale: 0.75, duration: 0.15 })
+        .to(finger, {
+          x: () => sliderPoint(find("brightness"), demoBrightness).x,
+          ...drag,
+        })
+        .to(
+          level,
+          {
+            value: demoBrightness,
+            onUpdate: () => setBrightness(Math.round(level.value)),
+            ...drag,
+          },
+          "<",
+        )
+        .to(finger, { scale: 1, duration: 0.2 });
+
+      tap("relax", () => selectMode("relax"));
+      demo.to(finger, { autoAlpha: 0, duration: 0.4 });
+    });
+  });
 
   return (
     <div className="relative mx-auto w-fit" style={{ "--glow": color } as CSSProperties}>
@@ -35,7 +144,32 @@ export function PhoneMockup() {
         style={{ opacity: isOn ? 0.1 + level * 0.35 : 0 }}
       />
 
-      <div className="relative w-72 rounded-[2.75rem] border-[6px] border-neutral-800 bg-neutral-900 px-5 pt-12 pb-6 text-left text-white shadow-2xl">
+      <p className="relative mb-6 flex items-center justify-center gap-2.5 text-sm font-medium text-white">
+        <span aria-hidden="true" className="relative flex size-2.5">
+          {!isTouched && (
+            <span className="absolute inset-0 rounded-full bg-(--glow) motion-safe:animate-ping" />
+          )}
+          <span className="size-2.5 rounded-full bg-(--glow) transition-colors duration-700" />
+        </span>
+        {isTouched ? "You're in control now." : "It's live. Tap anything."}
+      </p>
+
+      <div
+        ref={phoneRef}
+        onClickCapture={takeOver}
+        onFocusCapture={takeOver}
+        className="relative w-72 rounded-[2.75rem] border-[6px] border-neutral-800 bg-neutral-900 px-5 pt-12 pb-6 text-left text-white shadow-2xl"
+      >
+        {!isTouched && (
+          <span
+            ref={fingerRef}
+            aria-hidden="true"
+            className="pointer-events-none invisible absolute top-0 left-0 z-10 size-9 rounded-full border-2 border-white bg-neutral-400/60 shadow-lg ring-1 ring-black/30"
+          >
+            <span className="absolute inset-0 rounded-full border-2 border-white opacity-0" />
+          </span>
+        )}
+
         <div
           aria-hidden="true"
           className="absolute top-3 left-1/2 h-6 w-24 -translate-x-1/2 rounded-full bg-black"
@@ -52,7 +186,7 @@ export function PhoneMockup() {
             aria-checked={isOn}
             aria-label="Lamp power"
             onClick={() => setIsOn(!isOn)}
-            className="relative h-7 w-12 rounded-full bg-(--glow) transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="relative h-7 w-12 cursor-pointer rounded-full bg-(--glow) transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <span
               className={`absolute top-1 left-1 size-5 rounded-full bg-white shadow transition-transform duration-300 ${isOn ? "translate-x-5" : ""}`}
@@ -69,7 +203,10 @@ export function PhoneMockup() {
               boxShadow: isOn ? `0 0 ${16 + level * 48}px var(--glow)` : "none",
             }}
           />
-          <p aria-live="polite" className="mt-4 text-sm text-neutral-300 tabular-nums">
+          <p
+            aria-live={isTouched ? "polite" : "off"}
+            className="mt-4 text-sm text-neutral-300 tabular-nums"
+          >
             {isOn ? `${mode.name} · ${mode.kelvin} K · ${brightness}%` : "Off"}
           </p>
         </div>
@@ -80,7 +217,8 @@ export function PhoneMockup() {
             {modes.map((item) => (
               <label
                 key={item.id}
-                className="cursor-pointer rounded-xl bg-neutral-800 py-2 text-center text-xs transition-colors has-checked:bg-white has-checked:text-black has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white"
+                data-demo={item.id}
+                className="cursor-pointer rounded-xl bg-neutral-800 py-2 text-center text-xs transition hover:bg-neutral-700 active:scale-95 has-checked:bg-white has-checked:text-black has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white"
               >
                 <input
                   type="radio"
@@ -110,12 +248,13 @@ export function PhoneMockup() {
           </div>
           <input
             id={brightnessId}
+            data-demo="brightness"
             type="range"
             min={1}
             max={100}
             value={brightness}
             onChange={(event) => changeBrightness(Number(event.target.value))}
-            className="mt-2 w-full accent-(--glow)"
+            className="mt-2 w-full cursor-pointer accent-(--glow)"
           />
         </div>
 
@@ -125,14 +264,10 @@ export function PhoneMockup() {
             <li key={scene.name}>
               <button
                 type="button"
-                aria-pressed={
-                  isOn && scene.modeId === modeId && scene.brightness === brightness
-                }
-                onClick={() => {
-                  selectMode(scene.modeId);
-                  setBrightness(scene.brightness);
-                }}
-                className="h-full w-full rounded-xl bg-neutral-800 px-2 py-2 text-xs transition-colors aria-pressed:bg-white aria-pressed:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                data-demo={scene.name}
+                aria-pressed={isOn && scene.modeId === modeId && scene.brightness === brightness}
+                onClick={() => selectScene(scene)}
+                className="h-full w-full cursor-pointer rounded-xl bg-neutral-800 px-2 py-2 text-xs transition hover:bg-neutral-700 active:scale-95 aria-pressed:bg-white aria-pressed:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {scene.name}
               </button>
@@ -141,12 +276,9 @@ export function PhoneMockup() {
         </ul>
 
         <h3 className="mt-5 text-xs text-neutral-400">Schedule</h3>
-        <ul className="mt-2 space-y-2 text-xs">
+        <ul className="mt-1 divide-y divide-white/10 text-xs">
           {schedules.map((schedule) => (
-            <li
-              key={schedule.name}
-              className="flex justify-between rounded-xl bg-neutral-800 px-3 py-2"
-            >
+            <li key={schedule.name} className="flex justify-between py-2">
               <span>{schedule.name}</span>
               <span className="text-neutral-400 tabular-nums">
                 {schedule.time} · {schedule.days}
