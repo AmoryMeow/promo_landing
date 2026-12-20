@@ -44,6 +44,45 @@ body {
   color: var(--foreground);
 }
 
+.slider {
+  --thumb: 16px;
+  --fill: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--level));
+
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--glow) var(--fill), #404040 var(--fill));
+}
+
+.slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--glow) var(--fill), #404040 var(--fill));
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -6px;
+  border-radius: 50%;
+  background: white;
+}
+
+.slider::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: none;
+  border-radius: 50%;
+  background: white;
+}
+
 .callouts {
   display: flex;
   flex-direction: column;

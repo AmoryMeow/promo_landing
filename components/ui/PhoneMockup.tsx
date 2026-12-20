@@ -254,7 +254,8 @@ export function PhoneMockup() {
             max={100}
             value={brightness}
             onChange={(event) => changeBrightness(Number(event.target.value))}
-            className="mt-2 w-full cursor-pointer accent-(--glow)"
+            className="slider mt-2 w-full"
+            style={{ "--level": (brightness - 1) / 99 } as CSSProperties}
           />
         </div>
 
